@@ -5,7 +5,7 @@
 </head>
 <body>
   <span id="copyrightnotice" style="position: fixed; z-index: 2147483647; pointer-events: none; right: 1lvh; bottom: -1lvh; height: 3lvh; width: auto; color: white; font-family: fredokaone; background-color: black; font-size: 1.75lvh; padding: 0.5lvh; border-radius: 1lvh">© 2026 Study Slooth. All Rights Reserved.</span><script>localStorage.setItem("bfb", "1"); if (localStorage.getItem("darkmode") == "1") { document.getElementById("copyrightnotice").style.filter = "invert(1)" } </script>
-
+<base href="https://www.studyslooth.com/study/studymodes/setupmagicmemorize.html">
 <link rel="stylesheet" href="https://www.studyslooth.com/toolbar.css">
 <div id="mastersidebar" class="redsidebar setsselectedsidebar">
   <a href="https://www.studyslooth.com/home/"><div id="homeblock" class="sidebarblock"><div class="sidebarimg"></div>HOME</div></a>
@@ -20,7 +20,12 @@
   <a href="https://www.studyslooth.com/settings/"><div id="settingsblock" class="sidebarblock bottom"><div class="sidebarimg"></div>SETTINGS</div></a>
 </div>
 <div id="content">
-  <div id="whitebgg"></div>
+  <div id='creambackground'>
+  <div class="creamsicle" style="top: 0; left: 0"></div>
+  <div class="creamsicle" style="top: 100%; left: 100%"></div>
+  <div class="creamsicle" style="top: 0; left: 0"></div>
+  <div class="creamsicle" style="top: 100%; left: 100%"></div>
+  </div>
   <button onclick="start()" id="start">Start</button>
   <div id="2part">
   <button onclick="soleft()" id="scrollleft"></button>
@@ -53,18 +58,35 @@
     </div>
   </div>
   </div>
-<div id="heading"><div id="fadedbg"></div><img src="../../media/images/studymode/mmlogo.png" id="logo"></div>
+<div id="heading"><div id="fadedbg"></div><div style="background-image: url('../../media/images/studymode/mmlogo.png')" id="logo"></div>
 <div id="groups">
 </div>
 </div>
 </body>
 <style>
+  .creamsicle {
+  width: 50lvh;
+  height: 50lvh;
+  position: absolute;
+  background-color: rgb(255, 254, 240);
+  filter: blur(20lvh);
+  transform: translate(-50%, -50%);
+}
+#creambackground {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  position: absolute;
+  background-color: rgba(255, 254, 240, 0.55);
+  z-index: -1;
+}
   .aprdm {
-    background-color: #3a3a3a;
+    background-color: black;
     color: white;
   }
   .aprlm {
-    background-color: #efefef;
+    background-color: #edecdf;
     color: black;
   }
   .auxpls {
@@ -120,7 +142,7 @@
     font-family: fredokaone;
     border-radius: 1dvh;
     border: none;
-    background-color: #efefef;
+    background-color: #edecdf;
     color: black;
     position: absolute;
     left: 0;
@@ -132,7 +154,7 @@
     font-family: fredokaone;
     border-radius: 1dvh;
     border: none;
-    background-color: #efefef;
+    background-color: #edecdf;
     color: black;
     margin-right: none;
     right: 0;
@@ -141,6 +163,7 @@
     transition: 0.6s opacity;
   }
   #ttile {
+    color: #c12020;
     position: absolute;
     max-width: calc(100% - 6dvh);
     left: 50%;
@@ -153,21 +176,27 @@
     white-space: nowrap;
   }
 #start {
-  background-color: white;
+  background-color: #c12020;
   left: 50%;
   transform: translate(-50%, 0%);
-  bottom: 3dvh;
-  width: 12dvh;
-  height: 5dvh;
+  bottom: 1dvh;
   font-size: 4dvh;
-  border-radius: 1dvh;
+  border-radius: 2dvh;
   border: none;
-  outline: 1.5dvh solid #c12020;
   text-align: center;
-  color: #c12020;
+  color: white;
   position: absolute;
   font-family: fredokaone;
   z-index: 3;
+  padding: 1.5lvh;
+  padding-left: 2.5lvh;
+  padding-right: 2.5lvh;
+  transition: 0.6s transform, 0.6s box-shadow;
+  cursor: pointer;
+}
+#start:hover {
+  transform: translate(-50%, -1lvh);
+  box-shadow: 0 1lvh 0 rgba(0,0,0,0.25);
 }
 #scrollleft {
   cursor: pointer;
@@ -223,11 +252,14 @@ body {
   font-family: fredokaone;
 }
 #logo {
-  height: 90%;
-  width: auto;
+  height: calc(0.9 * 17.5lvh);
+  width: calc(100% - (0.1 * 17.5lvh));
   top: 50%;
   left: 50%;
   position: absolute;
+  background-size: contain;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
   transform: translate(-50%, -50%);
 }
 .darkmodeselected {
@@ -327,17 +359,6 @@ body {
   right: 0;
   top: 0;
 }
-#whitebgg {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: -2;
-  background-image: url("../../media/images/whitebg.png");
-  background-position: 50% 50%;
-  background-size: cover;
-}
 .halfwhite {
   top: 0;
   left: 0;
@@ -414,13 +435,15 @@ afmannames = ["Recommended", "Terms/Definitions", "Dates in Time", "Text Memoriz
 arrayOfPictureNames = ["home", "study", "play", "sets", "create", "import", "settings"];
 if (localStorage.getItem("darkmode") == "1") {
   document.body.style.backgroundColor = "black";
+  document.getElementById("creambackground").style.backgroundColor = "#3a3a3a";
+  for (i = 0; i < 4; i++) {
+    document.getElementsByClassName("creamsicle")[i].style.backgroundColor = "#3a3a3a";
+  }
   document.getElementById("heading").style.backgroundColor = "white";
   document.getElementById("start").style.outlineColor = "white";
-  document.getElementById("start").style.color = "white";
-  document.getElementById("start").style.backgroundColor = "black";
-  document.getElementById("tag").style.backgroundColor = "#3a3a3a";
+  document.getElementById("tag").style.backgroundColor = "black";
   document.getElementById("tag").style.color = "white";
-  document.getElementById("tag2").style.backgroundColor = "#3a3a3a";
+  document.getElementById("tag2").style.backgroundColor = "black";
   document.getElementById("tag2").style.color = "white";
   document.getElementById("ttile").style.color = "white";
   document.getElementById("mastersidebar").classList.add("darkmodetoolbar");
