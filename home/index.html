@@ -13,48 +13,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
 </head>
 
-<!-- TOOLBAR -->
-<div id="toptoolbar">
-  <a href="../home/"><img src="../media/images/sslogo.png" id="logo"></a>
-  <a href="../help-center/" style="right: 54.5lvh" class="hplink">HELP CENTER</a>
-  <a onclick="opentoolbar()" style="right: 30lvh" class="hplink legaldd">LEGAL
-  <div class="blankspace"></div>
-  <span class="lildropdown">
-  <span onclick="redirect('../license/')">LICENSE<br></span>
-  <span onclick="redirect('../privacy-policy/')">PRIVACY POLICY<br></span>
-  <span onclick="redirect('../ad-policy/')">AD POLICY<br></span>
-  </span>
-  </a>
-  <a href="../credits/" style="right: calc(3lvh + 8.142lvh)" class="hplink">CREDITS</a>
-  <div id="orangedivider"></div>
+<base href="https://studyslooth.com/home">
+
+<link rel="stylesheet" href="https://www.studyslooth.com/toolbar.css">
+<div id="mastersidebar" class="orangesidebar homeselectedsidebar">
+  <a href="https://www.studyslooth.com/home/"><div id="homeblock" class="sidebarblock"><div class="sidebarimg"></div>HOME</div></a>
+  <a href="https://www.studyslooth.com/help-center/"><div id="helpblock" class="sidebarblock">HELP</div></a>
+  <a href="https://www.studyslooth.com/ad-policy/"><div id="adsblock" class="sidebarblock">ADS</div></a>
+  <a href="https://www.studyslooth.com/privacy-policy/"><div id="privacyblock" class="sidebarblock">PRIVACY</div></a>
+  <a href="https://www.studyslooth.com/license/"><div id="licenseblock" class="sidebarblock">LICENSE</div></a>
+  <a href="https://www.studyslooth.com/credits/"><div id="creditsblock" class="sidebarblock">CREDITS</div></a>
+  <a href="https://www.studyslooth.com/sets/"><div id="setsblock" class="sidebarblock"><div class="sidebarimg"></div>SETS</div></a>
+  <a href="https://www.studyslooth.com/create/"><div id="createblock" class="sidebarblock"><div class="sidebarimg"></div>CREATE</div></a>
+  <a href="https://www.studyslooth.com/import/"><div id="importblock" class="sidebarblock"><div class="sidebarimg"></div>IMPORT</div></a>
+  <a href="https://www.studyslooth.com/settings/"><div id="settingsblock" class="sidebarblock bottom"><div class="sidebarimg"></div>SETTINGS</div></a>
 </div>
-<button class="hidden" onclick="menu(true)" id="menubutton"></button>
-<div class="hidden" onclick="menu(true)" id="theabyss"></div>
-<div class="hidden" id="sidetoolbar">
-  <a href="../home/"><img src="../media/images/sslogo.png" id="logovertical"></a>
-  <a href="../help-center/" style="top: 20lvh" class="hplinkvert">HELP CENTER</a>
-  <a href="../license/" style="top: 37lvh" class="hplinkvert">LICENSE</a>
-  <a href="../privacy-policy/" style="top: 47lvh" class="hplinkvert">PRIVACY POLICY</a>
-  <a href="../ad-policy/" style="top: 64lvh" class="hplinkvert">AD POLICY</a>
-  <a href="../credits/" style="top: 74lvh" class="hplinkvert">CREDITS</a>
-  <div id="orangedividervertical"></div>
-</div>
-<!-- TOOLBAR -->
 
 <div id="content">
 
 <div id="lightgreyone">
 <div class="wide display">
-  <img style="top: 29lvh" src="../media/images/sslogo.png" class="logolg">
-  <img style="top: 52lvh" src="../media/images/personalizedlearning.png" class="logolg">
-  <button style="background-color: #ff8500; top: 80lvh; right: 33lvh" onclick="redirect('../create/')" class="startnow">START NOW</button>
+  <img style="top: 24lvh" src="../media/images/sslogo.png" class="logolg">
+  <img style="top: 47lvh" src="../media/images/personalizedlearning.png" class="logolg">
+  <button style="background-color: #ff8500; top: 75lvh; right: 48lvh" onclick="redirect('../create/')" class="startnow">START NOW</button>
   <img rel="preload" id="bigimage" src="../media/images/twodevicemockup.png">
 </div>
 <div class="narrow display">
-  <img id="phonemockup" src="../media/images/phonemockup.png">
-  <img style="top: 37lvh; left: 50%; transform: translate(-50%, -50%); height: 15lvh" src="../media/images/sslogo.png" class="logolg">
-  <img style="top: 54lvh; left: 50%; transform: translate(-50%, -50%); height: 12.5lvh" src="../media/images/personalizedlearning.png" class="logolg">
-  <button onclick="redirect('../create/')" style="background-color: #ff8500; top: 80lvh; right: 50%" class="startnow">START NOW</button>
+  <img style="top: 35lvh; left: calc(50% - 7.5lvh); transform: translate(-50%, -50%); height: 15lvh" src="../media/images/sslogo.png" class="logolg">
+  <img style="top: 52lvh; left: calc(50% - 7.5lvh); transform: translate(-50%, -50%); height: 12.5lvh" src="../media/images/personalizedlearning.png" class="logolg">
+  <button onclick="redirect('../create/')" style="background-color: #ff8500; top: 68lvh; right: calc(50% + 7.5lvh);" class="startnow">START NOW</button>
 </div>
 </div>
 
@@ -182,49 +169,9 @@
 </div>
 
 <div id="hyperlinks">
-<div class="wide display">
-  <span class="row">
-  <a href="../home/">Home</a><br>
-  <a href="../study/">Study</a><br>
-  <a href="../play/">Play</a><br>
-  <a href="../sets/">Sets</a><br>
-  <a href="../create/">Create</a><br>
-  <a href="../import/">Import</a><br>
-  <a href="../settings/">Settings</a><br>
-  </span>
-  <span class="row" style="left: 34lvh">
-  <a href="../license/">License</a><br>
-  <a href="../privacy-policy/">Privacy Policy</a><br>
-  <a href="../ad-policy/">Ad Policy</a><br>
-  <a href="../credits/">Credits</a><br>
-  <a href="../help-center/">Help Center</a><br><br>
-  <span style="font-size: 2.8lvh; color: white; line-height: 2.8lvh;" >© 2026 Study Slooth<br>All Rights Reserved.</span>
-  </span>
-  <img id="happytwins" src="../media/images/happytwins.png">
+<div class="display">
+  <span id="copyrightnotice">© 2026 Study Slooth<br>All Rights Reserved.</span>
   <div id="dbht"></div>
-</div>
-<div class="narrow display">
-  <div id="bothrows">
-  <span style="left: 0lvh" class="row">
-  <a href="../home/">Home</a><br>
-  <a href="../study/">Study</a><br>
-  <a href="../play/">Play</a><br>
-  <a href="../sets/">Sets</a><br>
-  <a href="../create/">Create</a><br>
-  <a href="../import/">Import</a><br>
-  <a href="../settings/">Settings</a><br>
-  </span>
-  <span class="row" style="left: 17lvh">
-  <a href="../license/">License</a><br>
-  <a href="../privacy-policy/">Privacy Policy</a><br>
-  <a href="../ad-policy/">Ad Policy</a><br>
-  <a href="../credits/">Credits</a><br>
-  <a href="../help-center/">Help Center</a><br><br>
-  <span style="font-size: 2.8lvh; color: white; line-height: 2.8lvh;" >© 2026 Study Slooth<br>All Rights Reserved.</span>
-  </span>
-  </div>
-  <img id="happytwins" src="../media/images/happytwins.png" style="left: 50%; top: 65lvh">
-  <div id="dbht" style="left: 50%; top: 50lvh"></div>
 </div>
 </div>
 
@@ -272,23 +219,11 @@
   }
   #bothrows {
     position: absolute;
-    left: 50%;
+    left: calc(50% - 7.5lvh);
     transform: translate(-50%);
     z-index: 2;
     width: 43lvh;
     height: 100lvh;
-  }
-  #dbht {
-    right: 9.5lvh;
-    background-color: #ea7b7b;
-    position: absolute;
-    height: 30lvh;
-    width: 30lvh;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 0;
-    pointer-events: none;
-    filter: blur(15lvh);
   }
   #happytwins {
     z-index: 1;
@@ -313,21 +248,37 @@
     font-weight: 600;
     line-height: 6lvh;
   }
+  #bothrows .row {
+    font-size: 3.25lvh;
+    line-height: 4.5lvh;
+  }
   #hyperlinks {
     background-color: #c12020;
     position: absolute;
     left: 0;
     width: 100dvw;
-    height: 52lvh;
+    height: 14lvh;
     overflow: hidden;
+  }
+  #copyrightnotice {
+    text-align: center;
+    left: calc(50% - 7.5lvh);
+    top: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 3lvh;
+    color: white;
+    width: 100%;
+    font-family: "Fredoka";
+    font-weight: 600;
   }
   .sdmodetry.narrower {
     overflow: hidden;
     position: absolute; 
     height: 80lvh;
-    width: calc(100dvw - 10lvh);
+    width: calc(100dvw);
     top: 7lvh;
-    left: 50%;
+    left: calc(50% - 7.5lvh);
     transform: translate(-50%);
     border-radius: 6lvh;
     box-shadow: 0dvh 3dvh 8dvh rgba(0,0,0,0.3);
@@ -403,7 +354,7 @@
     height: 60lvh;
     width: calc(100dvw - 20lvh);
     top: 7lvh;
-    left: 50%;
+    left: calc(50% - 7.5lvh);
     transform: translate(-50%);
     border-radius: 10lvh;
     box-shadow: 0dvh 3dvh 8dvh rgba(0,0,0,0.3);
@@ -491,7 +442,7 @@
     font-size: clamp(0.1lvh, calc((92dvw) * 0.08), 5.5lvh);
     width: initial;
     max-width: calc(80dvw - 4lvh);
-    left: 50%;
+    left: calc(50%);
     transform: translate(-50%);
   }
   .wsvertical {
@@ -499,7 +450,7 @@
     font-size: 5lvh;
     font-family: "Fredoka";
     font-weight: 650;
-    width: 100dvw;
+    width: calc(100dvw - 15lvh);
     left: 0;
     position: absolute;
     height: 60lvh;
@@ -519,7 +470,7 @@
     text-align: right;
   }
   .whitedisplay.right {
-    right: -10lvh;
+    right: 5lvh;
     text-align: left;
   }
   .whitedisplay {
@@ -542,7 +493,7 @@
   #ssititle {
     top: 6.5lvh;
     position: absolute;
-    width: 100%;
+    width: calc(100dvw - 15lvh);
     left: 0;
     color: white;
     text-align: center;
@@ -560,17 +511,17 @@
   #phonemockup {
     position: absolute;
     top: 50%;
-    left: 50%;
+    left: calc(50% - 7.5lvh);
     transform: translate(-50%, -50%);
-    height: 90lvh;
+    height: 85lvh;
     width: auto;
   }
   #bigimage {
-    right: 65lvh;
+    right: 80lvh;
     position: absolute;
-    height: 105lvh;
+    height: 110lvh;
     width: auto;
-    top: 22.5lvh;
+    top: 17.5lvh;
   }
   .startnow:hover {
     filter: brightness(1.3);
@@ -595,16 +546,16 @@
   .logolg {
     pointer-events: none;
     transform: translateX(50%);
-    right: 33lvh;
+    right: 48lvh;
     position: absolute;
     height: 18lvh;
     width: auto;
   }
   #content {
-    width: 100dvw;
+    width: calc(100dvw - 15lvh);
     height: 100dvh;
     top: 0;
-    left: 0;
+    left: 15lvh;
     position: fixed;
     z-index: 0;
     overflow-x: hidden;
@@ -738,27 +689,11 @@
 
 <script>
 if (localStorage.getItem("darkmode") == "1") {
-  document.getElementById("menubutton").style.backgroundColor = "rgba(0,0,0,0)";
-  document.getElementById("toptoolbar").style.backgroundColor = "rgba(0,0,0,0)";
+  document.getElementById("mastersidebar").classList.add("darkmodetoolbar");
   document.getElementById("lightgreyone").style.backgroundColor = "#262626";
   document.getElementById("lightgreytwo").style.backgroundColor = "#262626";
-  document.getElementById("toptoolbar").style.backdropFilter = "blur(8lvh) brightness(0.222)";
-  document.getElementById("toptoolbar").style['-webkit-backdrop-filter'] = "blur(8lvh) brightness(0.222)";
-  document.getElementById("sidetoolbar").style.backdropFilter = "blur(8lvh) brightness(0.222)";
-  document.getElementById("sidetoolbar").style['-webkit-backdrop-filter'] = "blur(8lvh) brightness(0.222)";
-  document.getElementById("menubutton").style.backdropFilter = "blur(8lvh) brightness(0.222)";
-  document.getElementById("menubutton").style['-webkit-backdrop-filter'] = "blur(8lvh) brightness(0.222)";
   for (i = 0; i < 12; i++) {
     document.getElementsByClassName("trr")[i].style.backgroundColor = "black";
-  }
-  for (i = 0; i < 3; i++) {
-    document.getElementsByClassName("wsvertical")[i].style.color = "black";
-  }
-  for (i = 0; i < 3; i++) {
-    document.getElementsByClassName("whitedisplay")[i].style.color = "black";
-  }
-  for (i = 0; i < 3; i++) {
-    document.getElementsByClassName("lildropdown")[0].children[i].style.color = "black";
   }
 }
 nnexs = ["r", "g", "b"];
@@ -948,8 +883,8 @@ function runalittlelater(noprval,cnam) {
     } else {
       itu = i+stptu;
     }
-    document.getElementsByClassName(cnam)[itu].style.width = `calc((100% - ${(noprval-1)*2.5}lvh) / ${noprval})`;
-    document.getElementsByClassName(cnam)[itu].style.left = `calc(${i} * ((100% - ${(noprval-1)*2.5}lvh) / ${noprval} + 2.5lvh))`; 
+    document.getElementsByClassName(cnam)[itu].style.width = `calc((100% - 15lvh - ${(noprval-1)*2.5}lvh) / ${noprval})`;
+    document.getElementsByClassName(cnam)[itu].style.left = `calc(7.5lvh + ${i} * ((100% - 15lvh - ${(noprval-1)*2.5}lvh) / ${noprval} + 2.5lvh))`; 
     window[alvals[stptvals.indexOf(cnam)] + "alvals"].push(document.getElementsByClassName(cnam)[itu].style.left);
   }
 }
@@ -970,9 +905,6 @@ function closeldd() {
 }
 function calculatetoolbar() {
   if (window.innerHeight / window.innerWidth > 0.8) {
-    document.getElementById("toptoolbar").classList.add("hidden");
-    document.getElementById("menubutton").classList.remove("hidden");
-    document.getElementById("sidetoolbar").classList.remove("hidden");
     for (i = 0; i < document.getElementsByClassName("wide").length; i++) {
       document.getElementsByClassName("wide")[i].classList.add("hidden");
     }
@@ -993,11 +925,7 @@ function calculatetoolbar() {
     calculateratios("bloq blue narr", "scbuna");
     calculateratios("bloq green narr", "scgrna");
     document.getElementById("lightgreytwo").style.height = "181lvh";
-    document.getElementById("hyperlinks").style.height = "85lvh";
   } else {
-    document.getElementById("toptoolbar").classList.remove("hidden");
-    document.getElementById("menubutton").classList.add("hidden");
-    document.getElementById("sidetoolbar").classList.add("hidden");
     if (menuOut) {
     menu(false);
     }
@@ -1014,7 +942,6 @@ function calculatetoolbar() {
     calculateratios("bloq blue wid", "scbuwi");
     calculateratios("bloq green wid", "scgrwi");
     document.getElementById("lightgreytwo").style.height = "141lvh";
-    document.getElementById("hyperlinks").style.height = "52lvh";
   }
   document.getElementById("lightgreytwo").style.top = document.getElementById("orangeredone").offsetHeight + document.getElementById("orangeredone").offsetTop + "px";
   document.getElementById("hyperlinks").style.top = document.getElementById("lightgreytwo").offsetHeight + document.getElementById("lightgreytwo").offsetTop + "px";
@@ -1043,4 +970,3 @@ function redirect(page) {
   window.location.href = page;
 }
 </script>
-
