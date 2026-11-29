@@ -664,6 +664,8 @@ document.getElementsByClassName("drop-zone__input")[0].addEventListener("change"
   }
   fr.readAsText(this.files[0]);
 });
+
+{
 document.querySelectorAll(".drop-zone2__input").forEach((inputElement) => {
   const dropZoneElement = inputElement.closest(".drop-zone2");
 
@@ -684,17 +686,47 @@ document.querySelectorAll(".drop-zone2__input").forEach((inputElement) => {
 
   dropZoneElement.addEventListener("drop", (e) => {
     e.preventDefault();
-    dropZoneElement.classList.remove("drop-zone2--over");
-  });
-});
-    document.getElementsByClassName("drop-zone2")[0].addEventListener("change", function() {
-    Papa.parse(event.target.files[0], {
+
+    if (e.dataTransfer.files.length) {
+      inputElement.files = e.dataTransfer.files;
+      fr.onload = () => {
+        rawsd = fr.result;
+        Papa.parse(document.getElementsByClassName("drop-zone2__input")[0].files[0], {
         download: true,
         header: true,
         complete: function(results) {
           interpretdata(results.data);
         }
-    });
+        });
+      }
+      fr.readAsText(document.getElementsByClassName("drop-zone2__input")[0].files[0]);
+    }
+    dropZoneElement.classList.remove("drop-zone2--over");
+  });
+});
+document.getElementsByClassName("drop-zone2__input")[0].addEventListener("change", function(){
+  fr.onload = () => {
+    rawsd = fr.result;
+      Papa.parse(this.files[0], {
+        download: true,
+        header: true,
+        complete: function(results) {
+          interpretdata(results.data);
+        }
+      });
+  }
+  fr.readAsText(this.files[0]);
+});
+}
+
+    document.getElementsByClassName("drop-zone2")[0].addEventListener("change", function() {
+      Papa.parse(event.target.files[0], {
+        download: true,
+        header: true,
+        complete: function(results) {
+          interpretdata(results.data);
+        }
+      });
     });
 
     function interpretdata(cda) {
