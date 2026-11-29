@@ -835,7 +835,10 @@ for (i = 0; i < parseInt(sessionStorage.getItem("qat")) / 2; i++) {
   sessionStorage.removeItem("a" + (i + 1).toString());
 }
 sessionStorage.removeItem("qat");
+wasn = false;
 if (sessionStorage.getItem("n")) {
+  wasn = true;
+  document.getElementById("nameofset").innerHTML = sessionStorage.getItem("n");
   document.getElementsByClassName("mb")[0].value = sessionStorage.getItem("n");
   document.getElementsByClassName("mb")[1].value = sessionStorage.getItem("a");
   sessionStorage.removeItem("n");
@@ -929,7 +932,7 @@ function save() {
 }
 resizeeverything();
 window.addEventListener("resize", resizeeverything);
-if (sessionStorage.getItem("n")) {
+if (wasn) {
 selectedimage = sessionStorage.getItem("p");
 document.getElementById("fadedbg").style.backgroundImage = `url(${sessionStorage.getItem("p")})`;
 isbr();
