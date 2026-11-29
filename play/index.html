@@ -775,7 +775,7 @@ function redirect(url, lsat) {
 }
 function redirecttoads(whichpage) {
   sessionStorage.setItem("stu", current);
-  sessionStorage.setItem("wpr", "../study/studymodes/".concat(whichpage));
+  sessionStorage.setItem("wpr", whichpage);
   window.location.href = "../redirecting/";
 }
 tog1 = 0;
