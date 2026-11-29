@@ -937,6 +937,8 @@ selectedimage = sessionStorage.getItem("p");
 document.getElementById("fadedbg").style.backgroundImage = `url(${sessionStorage.getItem("p")})`;
 isbr();
 sessionStorage.removeItem("p");
+} else {
+selectedimage = -1;
 }
 function redirect(url) {
   window.location.href = url;
