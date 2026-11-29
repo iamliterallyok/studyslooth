@@ -39,9 +39,9 @@
   <img rel="preload" id="bigimage" src="../media/images/twodevicemockup.png">
 </div>
 <div class="narrow display">
-  <img style="top: 35lvh; left: calc(50% - 7.5lvh); transform: translate(-50%, -50%); height: 15lvh" src="../media/images/sslogo.png" class="logolg">
-  <img style="top: 52lvh; left: calc(50% - 7.5lvh); transform: translate(-50%, -50%); height: 12.5lvh" src="../media/images/personalizedlearning.png" class="logolg">
-  <button onclick="redirect('../create/')" style="background-color: #ff8500; top: 68lvh; right: calc(50% + 7.5lvh);" class="startnow">START NOW</button>
+  <img style="top: 35lvh; left: calc(50% - 7.25lvh); transform: translate(-50%, -50%); height: 14.5lvh" src="../media/images/sslogo.png" class="logolg">
+  <img style="top: 52lvh; left: calc(50% - 7.25lvh); transform: translate(-50%, -50%); height: 12.5lvh" src="../media/images/personalizedlearning.png" class="logolg">
+  <button onclick="redirect('../create/')" style="background-color: #ff8500; top: 68lvh; right: calc(50% + 7.25lvh);" class="startnow">START NOW</button>
 </div>
 </div>
 
@@ -219,7 +219,7 @@
   }
   #bothrows {
     position: absolute;
-    left: calc(50% - 7.5lvh);
+    left: calc(50% - 7.25lvh);
     transform: translate(-50%);
     z-index: 2;
     width: 43lvh;
@@ -262,7 +262,7 @@
   }
   #copyrightnotice {
     text-align: center;
-    left: calc(50% - 7.5lvh);
+    left: calc(50% - 7.25lvh);
     top: 50%;
     position: absolute;
     transform: translate(-50%, -50%);
@@ -278,7 +278,7 @@
     height: 80lvh;
     width: calc(100dvw);
     top: 7lvh;
-    left: calc(50% - 7.5lvh);
+    left: calc(50% - 7.25lvh);
     transform: translate(-50%);
     border-radius: 6lvh;
     box-shadow: 0dvh 3dvh 8dvh rgba(0,0,0,0.3);
@@ -354,7 +354,7 @@
     height: 60lvh;
     width: calc(100dvw - 20lvh);
     top: 7lvh;
-    left: calc(50% - 7.5lvh);
+    left: calc(50% - 7.25lvh);
     transform: translate(-50%);
     border-radius: 10lvh;
     box-shadow: 0dvh 3dvh 8dvh rgba(0,0,0,0.3);
@@ -450,7 +450,7 @@
     font-size: 5lvh;
     font-family: "Fredoka";
     font-weight: 650;
-    width: calc(100dvw - 15lvh);
+    width: calc(100dvw - 14.5lvh);
     left: 0;
     position: absolute;
     height: 60lvh;
@@ -493,12 +493,12 @@
   #ssititle {
     top: 6.5lvh;
     position: absolute;
-    width: calc(100dvw - 15lvh);
+    width: calc(100dvw - 14.5lvh);
     left: 0;
     color: white;
     text-align: center;
     font-size: 9lvh;
-    line-height: 7.5lvh;
+    line-height: 7.25lvh;
     font-family: "Special Gothic Condensed One";
   }
   #orangeredone {
@@ -511,7 +511,7 @@
   #phonemockup {
     position: absolute;
     top: 50%;
-    left: calc(50% - 7.5lvh);
+    left: calc(50% - 7.25lvh);
     transform: translate(-50%, -50%);
     height: 85lvh;
     width: auto;
@@ -521,7 +521,7 @@
     position: absolute;
     height: 110lvh;
     width: auto;
-    top: 17.5lvh;
+    top: 17.25lvh;
   }
   .startnow:hover {
     filter: brightness(1.3);
@@ -552,10 +552,10 @@
     width: auto;
   }
   #content {
-    width: calc(100dvw - 15lvh);
+    width: calc(100dvw - 14.5lvh);
     height: 100dvh;
     top: 0;
-    left: 15lvh;
+    left: 14.5lvh;
     position: fixed;
     z-index: 0;
     overflow-x: hidden;
@@ -654,7 +654,7 @@
     top: 0;
     left: 0;
     width: 100dvw;
-    height: 15lvh;
+    height: 14.5lvh;
     background-color: rgba(255,255,255,0.85);
     backdrop-filter: blur(8lvh) brightness(2.5);
     -webkit-backdrop-filter: blur(8lvh) brightness(2.5);
@@ -883,8 +883,8 @@ function runalittlelater(noprval,cnam) {
     } else {
       itu = i+stptu;
     }
-    document.getElementsByClassName(cnam)[itu].style.width = `calc((100% - 15lvh - ${(noprval-1)*2.5}lvh) / ${noprval})`;
-    document.getElementsByClassName(cnam)[itu].style.left = `calc(7.5lvh + ${i} * ((100% - 15lvh - ${(noprval-1)*2.5}lvh) / ${noprval} + 2.5lvh))`; 
+    document.getElementsByClassName(cnam)[itu].style.width = `calc((100% - 14.5lvh - ${(noprval-1)*2.5}lvh) / ${noprval})`;
+    document.getElementsByClassName(cnam)[itu].style.left = `calc(7.25lvh + ${i} * ((100% - 14.5lvh - ${(noprval-1)*2.5}lvh) / ${noprval} + 2.5lvh))`; 
     window[alvals[stptvals.indexOf(cnam)] + "alvals"].push(document.getElementsByClassName(cnam)[itu].style.left);
   }
 }
