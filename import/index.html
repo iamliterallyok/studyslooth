@@ -804,8 +804,8 @@ function au() {
 function senddata(questionstu, answerstu, nametu, pictu, authortu) {
   sessionStorage.setItem("qat", questionstu.length * 2);
   for (d = 1; d <= questionstu.length; d++) {
-    sessionStorage.setItem("q".concat(d.toString()), questionstu[d]);
-    sessionStorage.setItem("a".concat(d.toString()), answerstu[d]);
+    sessionStorage.setItem("q".concat(d.toString()), questionstu[d-1]);
+    sessionStorage.setItem("a".concat(d.toString()), answerstu[d-1]);
   }
   if (nametu != false) {
     sessionStorage.setItem("n", name);
