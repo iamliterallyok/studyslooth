@@ -36,7 +36,8 @@
   <img style="top: 24lvh" src="../media/images/sslogo.png" class="logolg">
   <img style="top: 47lvh" src="../media/images/personalizedlearning.png" class="logolg">
   <button style="background-color: #ff8500; top: 75lvh; left: 32lvh; transform: translate(-50%, -50%)" onclick="redirect('../create/')" class="startnow">START NOW</button>
-  <img rel="preload" id="bigimage" src="../media/images/twodevicemockup.png">
+  <img rel="preload" id="bigimage" src="../media/images/twodevicemockuplm.png">
+  <img rel="preload" class="hidden" src="../media/images/twodevicemockup.png">
 </div>
 <div class="narrow display">
   <img style="top: 35lvh; left: calc(50% - 7.25lvh); transform: translate(-50%, -50%); height: 14.5lvh" src="../media/images/sslogo.png" class="logolg">
@@ -689,6 +690,7 @@
 
 <script>
 if (localStorage.getItem("darkmode") == "1") {
+  document.getElementById("bigimage").src = "../media/images/twodevicemockup.png";
   document.getElementById("mastersidebar").classList.add("darkmodetoolbar");
   document.getElementById("lightgreyone").style.backgroundColor = "#262626";
   document.getElementById("lightgreytwo").style.backgroundColor = "#262626";
