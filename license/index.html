@@ -4,6 +4,7 @@
 <meta name="description" content="Personalized Learning">
 <meta name="subject" content="Educational Software">
 <meta name="keywords" content="personalized, education, learning, study">
+<link rel="manifest" href="../manifest.json"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,39 +13,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
 </head>
 
-<!-- TOOLBAR -->
-<div id="toptoolbar">
-  <a href="../home/"><img src="../media/images/sslogo.png" id="logo"></a>
-  <a href="../help-center/" style="right: 54.5lvh" class="hplink">HELP CENTER</a>
-  <a onclick="opentoolbar()" style="right: 30lvh" class="hplink legaldd">LEGAL
-  <div class="blankspace"></div>
-  <span class="lildropdown">
-  <span onclick="redirect('../license/')">LICENSE<br></span>
-  <span onclick="redirect('../privacy-policy/')">PRIVACY POLICY<br></span>
-  <span onclick="redirect('../ad-policy/')">AD POLICY<br></span>
-  </span>
-  </a>
-  <a href="../credits/" style="right: calc(3lvh + 8.142lvh)" class="hplink">CREDITS</a>
-  <div id="orangedivider"></div>
+<link rel="stylesheet" href="https://www.studyslooth.com/toolbar.css">
+<div id="mastersidebar" class="orangesidebar helpselectedsidebar">
+  <a href="https://www.studyslooth.com/home/"><div id="homeblock" class="sidebarblock"><div class="sidebarimg"></div>HOME</div></a>
+  <a href="https://www.studyslooth.com/help-center/"><div id="helpblock" class="sidebarblock">HELP</div></a>
+  <a href="https://www.studyslooth.com/ad-policy/"><div id="adsblock" class="sidebarblock">ADS</div></a>
+  <a href="https://www.studyslooth.com/privacy-policy/"><div id="privacyblock" class="sidebarblock">PRIVACY</div></a>
+  <a href="https://www.studyslooth.com/license/"><div id="licenseblock" class="sidebarblock">LICENSE</div></a>
+  <a href="https://www.studyslooth.com/credits/"><div id="creditsblock" class="sidebarblock">CREDITS</div></a>
+  <a href="https://www.studyslooth.com/sets/"><div id="setsblock" class="sidebarblock"><div class="sidebarimg"></div>SETS</div></a>
+  <a href="https://www.studyslooth.com/create/"><div id="createblock" class="sidebarblock"><div class="sidebarimg"></div>CREATE</div></a>
+  <a href="https://www.studyslooth.com/import/"><div id="importblock" class="sidebarblock"><div class="sidebarimg"></div>IMPORT</div></a>
+  <a href="https://www.studyslooth.com/settings/"><div id="settingsblock" class="sidebarblock bottom"><div class="sidebarimg"></div>SETTINGS</div></a>
 </div>
-<button class="hidden" onclick="menu(true)" id="menubutton"></button>
-<div class="hidden" onclick="menu(true)" id="theabyss"></div>
-<div class="hidden" id="sidetoolbar">
-  <a href="../home/"><img src="../media/images/sslogo.png" id="logovertical"></a>
-  <a href="../help-center/" style="top: 20lvh" class="hplinkvert">HELP CENTER</a>
-  <a href="../license/" style="top: 37lvh" class="hplinkvert">LICENSE</a>
-  <a href="../privacy-policy/" style="top: 47lvh" class="hplinkvert">PRIVACY POLICY</a>
-  <a href="../ad-policy/" style="top: 64lvh" class="hplinkvert">AD POLICY</a>
-  <a href="../credits/" style="top: 74lvh" class="hplinkvert">CREDITS</a>
-  <div id="orangedividervertical"></div>
-</div>
-<!-- TOOLBAR -->
 
 <div id="content">
 
 <div id="lightgreyone">
 <div class="display">
-  <h2 class="title4">License<br><span class="tiny" style="font-size: 4lvh; text-decoration: underline">(Acceptable Use Policy)</span></h2>
+<h2 class="title4">License<br><span class="tiny" style="font-size: 4lvh; text-decoration: underline">(Acceptable Use Policy)</span></h2>
   <p class="body4">
     Copyright © 2026 Study Slooth. All Rights Reserved.<br><br>
 
@@ -155,55 +142,43 @@ This License was created with assistance from the <i>TermsFeed EULA Generator</i
 </div>
 
 <div id="hyperlinks">
-<div class="wide display">
-  <span class="row">
-  <a href="../home/">Home</a><br>
-  <a href="../study/">Study</a><br>
-  <a href="../play/">Play</a><br>
-  <a href="../sets/">Sets</a><br>
-  <a href="../create/">Create</a><br>
-  <a href="../import/">Import</a><br>
-  <a href="../settings/">Settings</a><br>
-  </span>
-  <span class="row" style="left: 34lvh">
-  <a href="../license/">License</a><br>
-  <a href="../privacy-policy/">Privacy Policy</a><br>
-  <a href="../ad-policy/">Ad Policy</a><br>
-  <a href="../credits/">Credits</a><br>
-  <a href="../help-center/">Help Center</a><br><br>
-  <span style="font-size: 2.8lvh; color: white; line-height: 2.8lvh;" >© 2026 Study Slooth<br>All Rights Reserved.</span>
-  </span>
-  <img id="happytwins" src="../media/images/happytwins.png">
-  <div id="dbht"></div>
-</div>
-<div class="narrow display">
-  <div id="bothrows">
-  <span style="left: 0lvh" class="row">
-  <a href="../home/">Home</a><br>
-  <a href="../study/">Study</a><br>
-  <a href="../play/">Play</a><br>
-  <a href="../sets/">Sets</a><br>
-  <a href="../create/">Create</a><br>
-  <a href="../import/">Import</a><br>
-  <a href="../settings/">Settings</a><br>
-  </span>
-  <span class="row" style="left: 17lvh">
-  <a href="../license/">License</a><br>
-  <a href="../privacy-policy/">Privacy Policy</a><br>
-  <a href="../ad-policy/">Ad Policy</a><br>
-  <a href="../credits/">Credits</a><br>
-  <a href="../help-center/">Help Center</a><br><br>
-  <span style="font-size: 2.8lvh; color: white; line-height: 2.8lvh;" >© 2026 Study Slooth<br>All Rights Reserved.</span>
-  </span>
-  </div>
-  <img id="happytwins" src="../media/images/happytwins.png" style="left: 50%; top: 65lvh">
-  <div id="dbht" style="left: 50%; top: 50lvh"></div>
+<div class="display">
+  <span id="copyrightnotice">© 2026 Study Slooth<br>All Rights Reserved.</span>
 </div>
 </div>
-
 </div>
 
 <style>
+  #hyperlinks {
+    background-color: #c12020;
+    position: absolute;
+    left: 0;
+    width: 100dvw;
+    height: 14lvh;
+    overflow: hidden;
+  }
+  #copyrightnotice {
+    text-align: center;
+    left: calc(50% - 7.25lvh);
+    top: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 3lvh;
+    color: white;
+    width: 100%;
+    font-family: "Fredoka";
+    font-weight: 600;
+  }
+  iframe {
+    background-color: #ff8500;
+    margin-top: 3.5lvh;
+    border-radius: 5lvh;
+    width: calc(100dvw - 6lvh);
+    height: 90lvh;
+    max-width: 120lvh;
+    margin-left: 50%;
+    transform: translate(-50%);
+  }
   .body4.narro {
     font-size: 4.5lvh;
   }
@@ -224,28 +199,29 @@ This License was created with assistance from the <i>TermsFeed EULA Generator</i
     color: #ff8500;
     font-family: "Special Gothic Condensed One";
     text-align: center;
-    width: calc(100dvw - 20lvh);
-    margin-top: 25lvh;
+    width: calc(100dvw - 15lvh);
+    margin-top: 8lvh;
     font-weight: normal;
     text-align: center;
-    margin-left: 50%;
+    margin-left: calc(50% - 7.5lvh);
     transform: translate(-50%);
     font-size: 7.5lvh;
-
   }
   .body4 {
     text-decoration: none;
     word-wrap: break-word;
+    white-space: wrap;
     color: black;
     font-family: "Fredoka";
     text-align: center;
-    width: calc(100dvw - 20lvh);
-    min-width: 45lvh;
+    width: calc(100dvw - 35lvh);
+    min-width: 30lvh;
     font-weight: 500;
     text-align: center;
-    margin-left: 50%;
+    margin-left: calc(50% - 7.5lvh);
     transform: translate(-50%);
-    font-size: 4lvh;
+    font-size: 3.5lvh;
+    margin-top: -4lvh;
   }
   a {
     text-decoration: none;
@@ -296,7 +272,7 @@ This License was created with assistance from the <i>TermsFeed EULA Generator</i
   }
   #dbht {
     right: 9.5lvh;
-    background-color: #ea7b7b;
+    background-color: rgb(255,254,240);
     position: absolute;
     height: 30lvh;
     width: 30lvh;
@@ -328,14 +304,6 @@ This License was created with assistance from the <i>TermsFeed EULA Generator</i
     font-size: 4lvh;
     font-weight: 600;
     line-height: 6lvh;
-  }
-  #hyperlinks {
-    background-color: #c12020;
-    position: absolute;
-    left: 0;
-    width: 100dvw;
-    height: 52lvh;
-    overflow: hidden;
   }
   .sdmodetry.narrower {
     overflow: hidden;
@@ -617,10 +585,10 @@ This License was created with assistance from the <i>TermsFeed EULA Generator</i
     width: auto;
   }
   #content {
-    width: 100dvw;
+    width: calc(100dvw - 15lvh);
     height: 100dvh;
     top: 0;
-    left: 0;
+    left: 15lvh;
     position: fixed;
     z-index: 0;
     overflow-x: hidden;
@@ -629,7 +597,7 @@ This License was created with assistance from the <i>TermsFeed EULA Generator</i
     top: 0;
     left: 0;
     width: 100dvw;
-    background: linear-gradient(#fff3e6);
+    background: linear-gradient(rgb(255,254,240));
     position: absolute;
     overflow: hidden;
   }
@@ -749,20 +717,17 @@ This License was created with assistance from the <i>TermsFeed EULA Generator</i
     opacity: 0;
     pointer-events: none;
   }
+  body {
+    background-color: rgb(255,254,240);
+  }
 </style>
 
 <script>
 if (localStorage.getItem("darkmode") == "1") {
-  document.getElementById("menubutton").style.backgroundColor = "rgba(0,0,0,0)";
-  document.getElementById("toptoolbar").style.backgroundColor = "rgba(0,0,0,0)";
   document.getElementById("lightgreyone").style.background = "#262626";
   document.getElementsByClassName("body4")[0].style.color = "white";
-  document.getElementById("toptoolbar").style.backdropFilter = "blur(8lvh) brightness(0.222)";
-  document.getElementById("toptoolbar").style['-webkit-backdrop-filter'] = "blur(8lvh) brightness(0.222)";
-  document.getElementById("sidetoolbar").style.backdropFilter = "blur(8lvh) brightness(0.222)";
-  document.getElementById("sidetoolbar").style['-webkit-backdrop-filter'] = "blur(8lvh) brightness(0.222)";
-  document.getElementById("menubutton").style.backdropFilter = "blur(8lvh) brightness(0.222)";
-  document.getElementById("menubutton").style['-webkit-backdrop-filter'] = "blur(8lvh) brightness(0.222)";
+  document.getElementById("mastersidebar").classList.add("darkmodetoolbar");
+  document.body.style.backgroundColor = "#262626";
 }
 oldnopr = -1;
 startingPoint = [0,0,0,0,0,0];
@@ -784,7 +749,6 @@ function rotatethru(wideNarrow, leftRight, colortu) {
   document.getElementById(buttonidrt + "left").style.pointerEvents = "none";
   document.getElementById(buttonidrt + "right").style.pointerEvents = "none";
   if (wideNarrow) { shortenedWON = "wid" } else { shortenedWON = "narr" }
-
   oldspot = startingPoint[stptvals.indexOf("bloq " + colortu + " " + shortenedWON)]
 
   if (!leftRight) {
@@ -971,20 +935,13 @@ function closeldd() {
 }
 function calculatetoolbar() {
   if (window.innerHeight / window.innerWidth > 0.8) {
-    document.getElementById("toptoolbar").classList.add("hidden");
-    document.getElementById("menubutton").classList.remove("hidden");
-    document.getElementById("sidetoolbar").classList.remove("hidden");
     for (i = 0; i < document.getElementsByClassName("wide").length; i++) {
       document.getElementsByClassName("wide")[i].classList.add("hidden");
     }
     for (i = 0; i < document.getElementsByClassName("narrow").length; i++) {
       document.getElementsByClassName("narrow")[i].classList.remove("hidden");
     }
-    document.getElementById("hyperlinks").style.height = "85lvh";
   } else {
-    document.getElementById("toptoolbar").classList.remove("hidden");
-    document.getElementById("menubutton").classList.add("hidden");
-    document.getElementById("sidetoolbar").classList.add("hidden");
     if (menuOut) {
     menu(false);
     }
@@ -994,9 +951,12 @@ function calculatetoolbar() {
     for (i = 0; i < document.getElementsByClassName("narrow").length; i++) {
       document.getElementsByClassName("narrow")[i].classList.add("hidden");
     }
-    document.getElementById("hyperlinks").style.height = "52lvh";
   }
+  if (window.innerHeight > document.getElementById("hyperlinks").offsetHeight + document.getElementById("lightgreyone").offsetHeight) {
+  document.getElementById("hyperlinks").style.top = window.innerHeight - document.getElementById("hyperlinks").offsetHeight + "px";
+  } else {
   document.getElementById("hyperlinks").style.top = document.getElementById("lightgreyone").offsetHeight;
+  }
 }
 function menu(isanimation) {
   if (isanimation) {
@@ -1022,4 +982,3 @@ function redirect(page) {
   window.location.href = page;
 }
 </script>
-
