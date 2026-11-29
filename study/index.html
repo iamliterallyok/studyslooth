@@ -615,7 +615,7 @@ if (localStorage.getItem(current.concat("whiteboardrecommended"))) {} else {
 if (localStorage.getItem(current + "mm")) {
   document.getElementsByClassName("mmgroup")[0].setAttribute("onclick", "choice()");
 } else {
-  document.getElementsByClassName("mmgroup")[0].setAttribute("onclick", "window.location.href = '../study/studymodes/setupmagicmemorize.html'");
+  document.getElementsByClassName("mmgroup")[0].setAttribute("onclick", "restart()");
 }
 function choice() {
   document.getElementsByClassName("mmgroup")[0].classList.remove("mmgroup1");
