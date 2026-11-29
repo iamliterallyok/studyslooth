@@ -29,44 +29,48 @@
 <div class="creamsicle" style="top: 100%; left: 100%"></div>
 </div>
 <div id="heading"><span id="nameofset"></span></div>
-<div id="message">Error 404:<br><span style="font-size: 7lvh; font-family: 'Special Gothic Condensed One'; line-height: 6lvh">Page not Found.</span><img id="jatis" src="media/images/jatis.png"><a href="sets/"><div id="returnhome">Return Home</div></a></div>
+<div id="thewholemessage">
+Error 404:<br><span style="font-size: 7lvh; font-family: 'Special Gothic Condensed One'; line-height: 6lvh">Page not Found.</span><br><br><img id="jatis" src="media/images/jatis.png">
+<a href="sets/"><div id="returnhome">Return Home</div></a></div>
+</div>
 </div>
 </body>
 <style>
-#returnhome {
-  border-radius: 2.5lvh;
-  top: 38lvh;
-  padding: 1.5lvh;
-  position: absolute;
-  font-size: 4lvh;
+a {
+  text-decoration: none;
+}
+#thewholemessage {
+  top: calc(17.5lvh + (82.5lvh * 0.5));
   left: 50%;
   transform: translate(-50%, -50%);
+  position: absolute;
+  white-space: nowrap;
+  text-align: center;
+  position: relative;
+  width: 100lvh;
+  color: #c12020;
+}
+#returnhome {
+  border-radius: 2.5lvh;
+  padding: 1.5lvh;
+  position: relative;
+  font-size: 4lvh;
   color: white;
+  width: fit-content;
+  margin-left: 50%;
+  margin-top: 2lvh;
+  transform: translate(-50%);
   background-color: #c12020;
   transition: 0.6s transform, 0.6s box-shadow;
 }
 #returnhome:hover {
-  transform: translate(-50%, calc(-50% - 1lvh));
+  transform: translate(-50%, -1lvh);
   box-shadow: 0 1lvh 0 rgba(0,0,0,0.25);
 }
 #jatis {
   height: 20lvh;
   width: auto;
-  left: 50%;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  top: 22lvh;
-}
-#message {
-  white-space: nowrap;
-  text-align: center;
-  left: 50%;
-  top: 42%;
-  transform: translate(-50%, -50%);
-  position: absolute;
-  width: auto;
-  height: auto;
-  color: #c12020;
+  position: relative;
 }
 #addnew {
   width: 6lvh;
@@ -370,7 +374,7 @@ if (localStorage.getItem("darkmode")) {} else {
 }
 arrayOfPictureNames = ["home", "study", "play", "sets", "create", "import", "settings"];
 if (localStorage.getItem("darkmode") == "1") {
-  document.getElementById("message").style.color = "White";
+  document.getElementById("thewholemessage").style.color = "White";
   document.getElementById("nameofset").style.color = "black";
   document.body.style.backgroundColor = "#3a3a3a";
   document.getElementById("heading").style.backgroundColor = "white";
