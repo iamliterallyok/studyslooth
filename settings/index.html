@@ -79,6 +79,12 @@
     <div class="buttonRow"><button id="exportAllButton" type="button">Download all sets</button><label class="fileButton" for="importAllInput">Import a bundle of sets</label><input id="importAllInput" type="file" accept=".json,application/json"></div>
     <p id="bulkStatus" class="settingStatus" aria-live="polite"></p>
   </section>
+  <section class="settingsCard advancedCard">
+    <h2>Advanced</h2>
+    <p class="settingHint">Reset reminder progress or clear all data saved by Study Slooth in this browser.</p>
+    <div class="buttonRow"><button id="resetRemindersButton" type="button">Reset all reminders</button><button id="clearStorageButton" class="secondaryButton" type="button">Clear all LocalStorage</button></div>
+    <p id="advancedStatus" class="settingStatus" aria-live="polite"></p>
+  </section>
 </main>
 <div id="importConfirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="importConfirmTitle">
   <section class="importConfirmCard">
@@ -87,6 +93,16 @@
     <div class="buttonRow">
       <button id="cancelImportButton" class="secondaryButton" type="button">Cancel</button>
       <button id="confirmReplaceButton" type="button">Replace all sets</button>
+    </div>
+  </section>
+</div>
+<div id="clearStorageConfirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="clearStorageTitle">
+  <section class="importConfirmCard">
+    <h2 id="clearStorageTitle">Clear all LocalStorage?</h2>
+    <p>This permanently deletes all Study Slooth data saved in this browser, including sets, preferences, and reminder progress. This cannot be undone.</p>
+    <div class="buttonRow">
+      <button id="cancelClearStorageButton" class="secondaryButton" type="button">Cancel</button>
+      <button id="confirmClearStorageButton" type="button">Clear all data</button>
     </div>
   </section>
 </div>
@@ -659,6 +675,7 @@ body {
 }
 .settingsCard:hover { transform: translateY(-1lvh); box-shadow: 0 2lvh 0 rgba(0,0,0,0.2); }
 #settingsMain .settingsCard:nth-of-type(even) { background-color: #c12020; }
+.settingsCard.advancedCard, #settingsMain .settingsCard.advancedCard:nth-of-type(even) { background-color: #3a3a3a; }
 .settingsCard h2 {
   margin: 0 0 1lvh;
   font-size: 4.4lvh;
@@ -766,9 +783,11 @@ body {
 #settingsMain .settingsCard:nth-of-type(even) .fileButton { background-color: #ff8500; }
 #settingsMain .settingsCard .buttonRow button:hover,
 #settingsMain .settingsCard .fileButton:hover { background-color: #3a3a3a; }
+#settingsMain .settingsCard.advancedCard .buttonRow button:hover { background-color: #ff8500; color: white; }
+body.settings-dark #settingsMain .settingsCard.advancedCard .buttonRow button:hover { background-color: #3a3a3a; color: white; }
 #deleteSetButton:hover { color: #c12020; }
 #importAllInput { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-#importConfirm {
+#importConfirm, #clearStorageConfirm {
   position: fixed;
   inset: 0;
   z-index: 20000000;
@@ -1027,6 +1046,31 @@ body.settings-theme-transition, body.settings-theme-transition * {
   window.addEventListener("keydown", event => {
     if (event.key === "Escape" && !importConfirm.classList.contains("hidden")) closeImportConfirmation();
   });
+  const clearStorageConfirm = document.getElementById("clearStorageConfirm");
+  function closeClearStorageConfirmation() {
+    clearStorageConfirm.classList.add("hidden");
+    settingsScroll.inert = false;
+    document.getElementById("mastersidebar").inert = false;
+    document.getElementById("clearStorageButton").focus();
+  }
+  document.getElementById("resetRemindersButton").addEventListener("click", () => {
+    for (let reminder = 1; reminder <= 5; reminder++) localStorage.setItem(`rem${reminder}`, "0");
+    status("advancedStatus", "All reminders have been reset.");
+  });
+  document.getElementById("clearStorageButton").addEventListener("click", () => {
+    clearStorageConfirm.classList.remove("hidden");
+    settingsScroll.inert = true;
+    document.getElementById("mastersidebar").inert = true;
+    document.getElementById("cancelClearStorageButton").focus();
+  });
+  document.getElementById("cancelClearStorageButton").addEventListener("click", closeClearStorageConfirmation);
+  document.getElementById("confirmClearStorageButton").addEventListener("click", () => {
+    localStorage.clear();
+    window.location.reload();
+  });
+  window.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !clearStorageConfirm.classList.contains("hidden")) closeClearStorageConfirmation();
+  });
   document.getElementById("importAllInput").addEventListener("change", async event => {
     const file = event.target.files[0]; if (!file) return;
     try {
@@ -1083,7 +1127,7 @@ body.settings-theme-transition, body.settings-theme-transition * {
 setTimeout(function() {
   document.getElementById("mastersidebar").style.transition = "0.6s background-color";
   for (i = 0; i < document.getElementsByClassName("sidebarblock").length; i++) {
-    document.getElementsByClassName("sidebarblock")[i].style.transition = "0.6s color, 0.6s background-color, 0.2s outline, 0.6s box-shadow, 0.6s transition";
+    document.getElementsByClassName("sidebarblock")[i].style.transition = "0.6s color, 0.6s background-color, 0.2s outline, 0.6s box-shadow, 0.6s transform";
   }
   for (i = 0; i < document.getElementsByClassName("sidebarimg").length; i++) {
     document.getElementsByClassName("sidebarimg")[i].style.transition = "0.6s filter";
