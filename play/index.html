@@ -6,9 +6,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
 
 </head>
+<base href="https://www.studyslooth.com/play/">
 <body>
-  <span id="copyrightnotice" style="position: fixed; z-index: 2147483647; pointer-events: none; right: 1lvh; bottom: -1lvh; height: 3lvh; width: auto; color: white; font-family: fredokaone; background-color: black; font-size: 1.75lvh; padding: 0.5lvh; border-radius: 1lvh">© 2026 Study Slooth. All Rights Reserved.</span><script>localStorage.setItem("bfb", "1"); if (localStorage.getItem("darkmode") == "1") { document.getElementById("copyrightnotice").style.filter = "invert(1)" } </script>
+  <div id="bigblack">
+    <div id="pptu">
+      <div id="slide1">
+      Choose a Class:<span class="stu" onclick="document.getElementById('bigblack').classList.add('hidden')" style="text-align: right; font-weight: 650; position: absolute; right: 4lvh">X</span>
+      <div id="groups2">
+        <div class="createlist"><span>Add New</span></div>
+      </div>
+      </div>
+      <div id="slide2" class="hidden">
+      <input id="editablename" placeholder="List Name..."><span class="stu" onclick="goback()" style="text-align: right; font-weight: 650; position: absolute; right: 4lvh">X</span>
+      <div id="stuff">
+      <button id="deletelist">Delete</button>
+      <button id="tvi">Free-for-All</button>
+      <div id="allteamz">
+      <div class="team">
+        <input class="teamname" placeholder="Team Name...">
+        <span id="deleteteam">X</span>
+        <input class="teammember" placeholder="Team Member...">
+        <div onclick="addmember()" id="addmember">Add Member
+        </div>
+      </div>
+      <div onclick="createteam()" id="addquestion">
+      <img src="https://raw.githubusercontent.com/iamliterallyok/studyslooth/refs/heads/main/media/images/add.png" style="filter: invert(1)" class="imginsidetext"> Add Team
+      </div>
+      </div>
+      <div id="allindividz">
 
+      </div>
+      </div>
+      </div>
+    </div>
+  </div>
+  <span id="copyrightnotice" style="position: fixed; z-index: 2147483647; pointer-events: none; right: 1lvh; bottom: -1lvh; height: 3lvh; width: auto; color: white; font-family: fredokaone; background-color: black; font-size: 1.75lvh; padding: 0.5lvh; border-radius: 1lvh">© 2026 Study Slooth. All Rights Reserved.</span><script>localStorage.setItem("bfb", "1"); if (localStorage.getItem("darkmode") == "1") { document.getElementById("copyrightnotice").style.filter = "invert(1)" } </script>
 <div class="hidden" id="popup"><div id="actpopup">
   <div onclick="document.getElementById('popup').classList.add('hidden'); resettogs()" id="close">X</div>
   <p id="not"></p>
@@ -51,11 +83,289 @@
 </div>
 </body>
 <style>
-.imginsidetext {
-  height: 5.5lvh;
-  width: 5.5lvh;
+#deleteteam {
+
+}
+#addmember {
+  height: 4lvh;
+  color: white;
+  font-family: "Fredoka One";
+  font-size: 3.5lvh;
+  padding: 1lvh;
+  margin-left: 0;
+  background-color: #c12020;
+  margin-top: 2lvh;
+  margin-bottom: 0lvh;
+  border-radius: 3lvh;
+  cursor: pointer;
+  white-space: nowrap;
+  width: 24lvh;
+  text-align: center;
+  transition: 0.3s;
+}
+#addmember:hover {
+  background-color: #ff8500;
+}
+#addquestion {
+  height: 5lvh;
+  color: white;
+  font-family: "Fredoka One";
+  font-size: 4lvh;
+  padding: 1lvh;
+  margin-left: calc(50% - 12lvh);
+  background-color: #3a3a3a;
+  margin-top: 2lvh;
+  margin-bottom: 1lvh;
+  border-radius: 3lvh;
+  cursor: pointer;
+  white-space: nowrap;
+  width: 24lvh;
+  box-shadow: 0 1lvh 0lvh rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+#addquestion:hover {
+  box-shadow: 0 1.5lvh 0lvh rgba(0,0,0,0.2);
+  transform: translateY(-0.5lvh);
+}
+#editablename {
+  color: white;
+  font-family: "Fredoka One";
+  font-weight: 550;
+  font-size: 4.5lvh;
+  margin-top: 0.5lvh;
+  border: none;
+  border-radius: 2lvh;
+  resize: none;
+  background: none;
+  outline: 0.5lvh dashed white;
+  margin-top: 0.5lvh;
+  padding: 0.5lvh;
+  padding-left: 2lvh;
+  max-width: calc(100% - 10lvh)
+  min-height: 1lvh;
+  font-family: "Special Gothic Condensed One";
+}
+#allteamz, #allindividz {
+  width: 100%;
+  height: auto;
+}
+.teammember {
+  field-sizing: content;
+  color: white;
+  font-family: "Fredoka One";
+  font-weight: 475;
+  font-size: 3lvh;
+  margin-top: 0.5lvh;
+  width: 100%;
+  border: none;
+  border-radius: 2lvh;
+  resize: none;
+  margin-left: 50%;
+  transform: translate(-50%);
+  background-color: black;
+  margin-top: 0.5lvh;
+  padding: 1.5lvh;
+  min-height: 1lvh;
+}
+.teamname {
+  field-sizing: content;
+  color: #3a3a3a;
+  font-family: "Fredoka One";
+  font-weight: 550;
+  font-size: 4.5lvh;
+  width: calc(100% - 8lvh);
+  border: none;
+  border-radius: 2lvh;
+  resize: none;
+  margin-left: 0;
+  background-color: rgba(0,0,0,0);
+  margin-top: 0.5lvh;
+  padding: 1.5lvh;
+  min-height: 1lvh;
+  color: #c12020;
+  margin-bottom: 1lvh;
+}
+#deleteteam {
+  font-weight: 600;
+  color: #3a3a3a;
+  font-size: 7lvh;
+  margin-left: 1.6lvh;
+  transition: 0.6s color;
+  height: 10lvh;
+  margin-top: 0.5lvh;
+  position: absolute;
+}
+#deleteteam:hover {
+  color: #c12020;
+}
+.team {
+  width: calc(100% - 7lvh);
+  background-color: rgb(255,254,240);
+  padding: 2lvh;
+  border-radius: 3lvh;
+  margin-top: 2lvh;
+  color: #c12020;
+}
+#deletelist {
+  width: calc((100% - 3lvh - (2lvh * (var(--nopr2) - 1))) / var(--nopr2));
+  height: 9lvh;
+  border-radius: 3lvh;
+  cursor: pointer;
+  color: white;
+  background-color: #c12020;
+  font-size: 4.5lvh;
+  font-family: "Fredoka One";
+  border: none;
+  margin-top: 2lvh;
+  margin-right: 2lvh;
+  transition: 0.6s transform, 0.6s box-shadow, 0.6s color, 0.6s background-color;
+  white-space: nowrap;
+}
+#tvi {
+  width: calc((100% - 3lvh - (2lvh * (var(--nopr2) - 1))) / var(--nopr2));
+  height: 9lvh;
+  border-radius: 3lvh;
+  cursor: pointer;
+  color: white;
+  background-color: #3366ff;
+  font-size: 4.5lvh;
+  font-family: "Fredoka One";
+  border: none;
+  margin-top: 2lvh;
+  transition: 0.6s transform, 0.6s box-shadow, 0.6s color, 0.6s background-color;
+  white-space: nowrap;
+}
+#tvi:hover {
+  transform: translateY(-1lvh);
+  box-shadow: 0 1lvh 0 rgba(0,0,0,0.25);
+  background-color: white;
+  color: #3366ff;
+}
+#deletelist:hover {
+  transform: translateY(-1lvh);
+  box-shadow: 0 1lvh 0 rgba(0,0,0,0.25);
+  background-color: #3a3a3a;
+  color: #c12020;
+}
+.list span {
+  width: calc(100%);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: block;
+}
+.ioi {
+  margin-left: calc(50%);
+  margin-top: calc(50%);
+  transform: translate(-50%, -50%);
+  color: white;
+  font-family: "Fredoka One";
+  font-weight: 650;
+  font-size: 4lvh;
+
+}
+.createlist span {
   position: relative;
-  vertical-align: -10%;
+  top: -1lvh;
+  transform: translate(-50%, -50%);
+}
+.createlist {
+  width: calc((100% - 7lvh - (9lvh * (var(--nopr2) - 1))) / var(--nopr2));
+  height: 5lvh;
+  border-radius: 2lvh;
+  padding: 2lvh;
+  padding-bottom: 0lvh;
+  font-size: 4lvh;
+  white-space: nowrap;
+  font-family: "Special Gothic Condensed One";
+  margin-top: 3lvh;
+  margin-right: 2lvh;
+  margin-left: 1lvh;
+  margin-bottom: 1lvh;
+  cursor: pointer;
+  transition: 0.6s transform, 0.6s box-shadow;
+  text-align: center;
+  outline: 1lvh dashed rgb(255,254,240);
+  color: rgb(255,254,240);
+
+}
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  background-color: rgb(255,254,240);
+  width: calc((100% - 4lvh - (9lvh * (var(--nopr2) - 1))) / var(--nopr2));
+  height:7lvh;
+  border-radius: 2lvh;
+  color: #c12020;
+  padding: 2lvh;
+  padding-bottom: 0lvh;
+  font-size: 4lvh;
+  font-family: "Special Gothic Condensed One";
+  margin-top: 2lvh;
+  margin-right: 2lvh;
+  cursor: pointer;
+  transition: 0.6s transform, 0.6s box-shadow;
+}
+.list:hover {
+  transform: translateY(-1lvh);
+  box-shadow: 0 1lvh 0 rgba(0,0,0,0.25);
+}
+#pptu span.stu:hover {
+  color: #c12020;
+}
+.createlist:hover {
+  transform: translateY(-1lvh);
+  box-shadow: 0 2lvh 0 rgba(0,0,0,0.25);
+}
+#stuff {
+  width: calc(100%);
+  display: flex;
+  flex-wrap: wrap;
+  max-height: 70lvh;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+#groups2 {
+  width: calc(100%);
+  margin-top: 1lvh;
+  display: flex;
+  flex-wrap: wrap;
+  max-height: 60lvh;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+#pptu span {
+  cursor: pointer;
+  transition: 0.6s color;
+}
+#pptu {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100dvw - 15lvh);
+  transform: translate(-50%, -50%);
+  background-color: #ff8500;
+  border-radius: 5lvh;
+  padding: 3lvh;
+  padding-right: 0lvh;
+  color: white;
+  font-size: 4lvh;
+}
+#bigblack {
+  z-index: 100000;
+  top: 0;
+  left: 0;
+  width: 100dvw;
+  height: 100lvh;
+  background-color: rgba(0,0,0,0.78);
+  position: fixed;
+}
+.imginsidetext {
+  height: 3.5lvh;
+  width: 3.5lvh;
+  position: relative;
+  vertical-align: baseline;
 }
 #resume {
   white-space: nowrap;
@@ -401,8 +711,14 @@
 }
 :root {
   --nopr: calc((round(pow(100dvw / 100lvh, 1) * 1.4, 1)));
+  --nopr2: clamp(0, calc((round(pow(100dvw / 100lvh, 1) * 1.4, 1))), 2);
 }
 .hidden {
+  opacity: 0;
+  pointer-events: none;
+  display: none;
+}
+.hwod {
   opacity: 0;
   pointer-events: none;
 }
@@ -587,11 +903,52 @@ body {
 }
 </style>
 <script>
+sessionStorage.setItem("lsa", "1");
 if (sessionStorage.getItem("lsa")) {
   current = sessionStorage.getItem("lsa");
 } else {
   window.location.href = "../sets/setnotfound.html"
 }
+
+localStorage.setItem("tc", "9");
+for (i = 1; i <= 9; i++) {
+  localStorage.setItem("t" + i + "n", "ay there mate" + i);
+}
+
+if (parseInt(localStorage.getItem("tc")) > 0) {
+  if (parseInt(localStorage.getItem("tc")) == 10) {
+    document.getElementsByClassName("createlist")[0].classList.add("hidden");
+  }
+  for (i = 0; i < parseInt(localStorage.getItem("tc")); i++) {
+    createnewgroup2(i+1);
+  }
+}
+
+function createteam() {
+  
+}
+
+function createnewgroup2(onetu) {
+  nDiv = document.createElement("div");
+  nDiv.classList.add("list");
+  document.getElementById("groups2").insertBefore(nDiv, document.getElementsByClassName("createlist")[0]);
+  nSpan = document.createElement("span");
+  nSpan.innerHTML = localStorage.getItem("t" + onetu + "n");
+  nDiv.appendChild(nSpan);
+  nDiv.setAttribute("onclick", `ctos(${onetu})`);
+}
+
+function ctos(whereto) {
+  document.getElementById("slide1").classList.add("hidden");
+  document.getElementById("slide2").classList.remove("hidden");
+  document.getElementById("slide2").children[0].value = localStorage.getItem("t" + whereto + "n");
+}
+
+function goback() {
+  document.getElementById("slide1").classList.remove("hidden");
+  document.getElementById("slide2").classList.add("hidden");
+}
+
 document.getElementById("nameofset").innerHTML = localStorage.getItem(current + "n");
 document.getElementById("fadedbg").style.backgroundImage = `url("${localStorage.getItem(current + "p")}")`;
 function resume() {
@@ -820,6 +1177,11 @@ function resettogs() {
   if (tog2 == 1) { toggle(2) }
   if (tog3 == 1) { toggle(3) }
 }
+
+function maketeams() {
+
+}
+
 function showpopup(nameofgame) {
   document.getElementById("popup").classList.remove("hidden");
   switch (nameofgame) {
@@ -959,7 +1321,7 @@ function creategroup(n2c) {
   nDiv2.style.backgroundImage = `url('../media/images/${n2c}/` + n2c.concat("logo.png") + "')";
   nbgimg.style.backgroundImage = `url('../media/images/${n2c}/${n2c}background.gif')`;
   }
-  nDiv.setAttribute("onclick", "redirecttoads('../play/playmodes/".concat(n2c, "')"));
+  nDiv.setAttribute("onclick", "maketeams()");
   nDiv.appendChild(nDiv2);
 }
 if (localStorage.getItem("darkmode") == "1") {
