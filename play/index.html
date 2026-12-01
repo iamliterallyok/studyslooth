@@ -8,39 +8,63 @@
 </head>
 <base href="https://www.studyslooth.com/play/">
 <body>
-  <div id="bigblack">
+  <div id="bigblack" class="hidden">
     <div id="pptu">
       <div id="slide1">
       Choose a Class:<span class="stu" onclick="document.getElementById('bigblack').classList.add('hidden')" style="text-align: right; font-weight: 650; position: absolute; right: 4lvh">X</span>
+      <div class="modal-scroll-wrap" id="classlistwrap">
+      <div class="modal-scroll-fade modal-scroll-top hidden"></div>
       <div id="groups2">
-        <div class="createlist"><span>Add New</span></div>
+        <div class="createlist" role="button" tabindex="0" onclick="createNewClass()" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); createNewClass(); }"><span>Add New</span></div>
+      </div>
+      <div class="modal-scroll-fade modal-scroll-bottom hidden"></div>
       </div>
       </div>
       <div id="slide2" class="hidden">
       <input id="editablename" placeholder="List Name..."><span class="stu" onclick="goback()" style="text-align: right; font-weight: 650; position: absolute; right: 4lvh">X</span>
+      <div class="modal-scroll-wrap" id="teameditwrap">
+      <div class="modal-scroll-fade modal-scroll-top hidden"></div>
       <div id="stuff">
-      <button id="deletelist">Delete</button>
-      <button id="tvi">Free-for-All</button>
+      <button id="deletelist" type="button" onclick="deleteCurrentClass()">Delete</button>
+      <button id="tvi" type="button" onclick="toggleRosterMode()">Free-for-All</button>
+      <button id="shuffleteams" type="button" onclick="openShuffleDialog()">Shuffle Teams</button>
       <div id="allteamz">
-      <div class="team">
+      <div class="team" id="teamtemplate">
         <input class="teamname" placeholder="Team Name...">
-        <span id="deleteteam">X</span>
-        <input class="teammember" placeholder="Team Member...">
-        <div onclick="addmember()" id="addmember">Add Member
-        </div>
+        <span class="deleteteam" onclick="deleteteam(this)" role="button" aria-label="Delete team">×</span>
+        <div class="members"></div>
+        <button type="button" onclick="addmember(this)" class="addmember">Add Member</button>
       </div>
       <div onclick="createteam()" id="addquestion">
       <img src="https://raw.githubusercontent.com/iamliterallyok/studyslooth/refs/heads/main/media/images/add.png" style="filter: invert(1)" class="imginsidetext"> Add Team
       </div>
       </div>
       <div id="allindividz">
-
+        <div id="individualmembers"></div>
+        <button id="addindividual" type="button" onclick="addIndividual()">Add Member</button>
+      </div>
+      <div id="teamsavebtn" role="button" aria-disabled="true" onclick="launchPlayMode()" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); launchPlayMode(); }">Play</div>
+      <div id="rostererror" aria-live="polite"></div>
+      </div>
+      <div class="modal-scroll-fade modal-scroll-bottom hidden"></div>
       </div>
       </div>
+      <div id="shufflemodal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="shuffleheading" onclick="if (event.target === this) closeShuffleDialog()">
+        <div id="shufflecard">
+          <button id="closeshuffle" type="button" aria-label="Close" onclick="closeShuffleDialog()">×</button>
+          <h2 id="shuffleheading">Shuffle Teams</h2>
+          <label for="shufflecount">How many teams?</label>
+          <input id="shufflecount" type="number" min="2" step="1" value="2">
+          <p id="shuffleerror" aria-live="polite"></p>
+          <div class="shuffleactions">
+            <button type="button" onclick="closeShuffleDialog()">Cancel</button>
+            <button type="button" id="confirmshuffle" onclick="confirmShuffleTeams()">Shuffle</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <span id="copyrightnotice" style="position: fixed; z-index: 2147483647; pointer-events: none; right: 1lvh; bottom: -1lvh; height: 3lvh; width: auto; color: white; font-family: fredokaone; background-color: black; font-size: 1.75lvh; padding: 0.5lvh; border-radius: 1lvh">© 2026 Study Slooth. All Rights Reserved.</span><script>localStorage.setItem("bfb", "1"); if (localStorage.getItem("darkmode") == "1") { document.getElementById("copyrightnotice").style.filter = "invert(1)" } </script>
+  <script>localStorage.setItem("bfb", "1");</script>
 <div class="hidden" id="popup"><div id="actpopup">
   <div onclick="document.getElementById('popup').classList.add('hidden'); resettogs()" id="close">X</div>
   <p id="not"></p>
@@ -86,13 +110,17 @@
 #deleteteam {
 
 }
-#addmember {
-  height: 4lvh;
+.addmember {
+  box-sizing: border-box;
+  display: block;
+  height: auto;
+  min-height: 6lvh;
+  line-height: 1.2;
   color: white;
   font-family: "Fredoka One";
   font-size: 3.5lvh;
   padding: 1lvh;
-  margin-left: 0;
+  margin-left: calc(50% - 12lvh);
   background-color: #c12020;
   margin-top: 2lvh;
   margin-bottom: 0lvh;
@@ -100,11 +128,15 @@
   cursor: pointer;
   white-space: nowrap;
   width: 24lvh;
+  border: none;
   text-align: center;
+  box-shadow: 0 1lvh 0lvh rgba(0,0,0,0.2);
   transition: 0.3s;
 }
-#addmember:hover {
+.addmember:hover {
   background-color: #ff8500;
+  transform: translateY(-0.5lvh);
+  box-shadow: 0 1.5lvh 0lvh rgba(0,0,0,0.2);
 }
 #addquestion {
   height: 5lvh;
@@ -128,6 +160,12 @@
   transform: translateY(-0.5lvh);
 }
 #editablename {
+  field-sizing: content;
+  width: auto;
+  min-width: 8ch;
+  max-width: calc(100% - 10lvh);
+  box-sizing: border-box;
+  vertical-align: middle;
   color: white;
   font-family: "Fredoka One";
   font-weight: 550;
@@ -141,7 +179,7 @@
   margin-top: 0.5lvh;
   padding: 0.5lvh;
   padding-left: 2lvh;
-  max-width: calc(100% - 10lvh)
+  padding-right: 2lvh;
   min-height: 1lvh;
   font-family: "Special Gothic Condensed One";
 }
@@ -185,27 +223,60 @@
   color: #c12020;
   margin-bottom: 1lvh;
 }
-#deleteteam {
+.deleteteam {
   font-weight: 600;
   color: #3a3a3a;
   font-size: 7lvh;
-  margin-left: 1.6lvh;
+  margin-left: 0;
   transition: 0.6s color;
-  height: 10lvh;
-  margin-top: 0.5lvh;
+  height: auto;
+  margin-top: 0;
   position: absolute;
+  top: 1lvh;
+  right: 2lvh;
+  line-height: 1;
 }
-#deleteteam:hover {
+.deleteteam:hover {
   color: #c12020;
 }
 .team {
-  width: calc(100% - 7lvh);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
   background-color: rgb(255,254,240);
   padding: 2lvh;
   border-radius: 3lvh;
   margin-top: 2lvh;
   color: #c12020;
 }
+.memberrow { display: flex; align-items: center; gap: 1.5lvh; }
+.memberrow .teammember { flex: 1; width: auto; margin-left: 0; transform: none; }
+.deletemember { border: 0; border-radius: 50%; width: 5lvh; height: 5lvh; color: white; background: #c12020; font-size: 3lvh; cursor: pointer; }
+.modal-scroll-wrap { position: relative; width: 100%; }
+#teameditwrap { top: 0.5lvh; }
+.modal-scroll-fade { position: absolute; left: 0; right: 3lvh; height: 8lvh; z-index: 5; pointer-events: none; }
+.modal-scroll-top { top: 0; background-image: linear-gradient(#ff8500, rgba(255,133,0,0)); }
+.modal-scroll-bottom { bottom: 0; background-image: linear-gradient(rgba(255,133,0,0), #ff8500); }
+#groups2 { margin-top: 0; }
+#teamsavebtn {
+  height: 5lvh;
+  color: white;
+  font-family: "Fredoka One";
+  font-size: 4lvh;
+  padding: 1lvh;
+  margin: 3lvh auto 7lvh;
+  background-color: #c12020;
+  opacity: 0.5;
+  border-radius: 3lvh;
+  width: 15lvh;
+  text-align: center;
+  box-shadow: 0 1lvh 0lvh rgba(0,0,0,0.2);
+  transition: 0.3s;
+  cursor: default;
+}
+#teamsavebtn.ready { opacity: 1; cursor: pointer; }
+#teamsavebtn.ready:hover { transform: translateY(-0.5lvh); box-shadow: 0 1.5lvh 0lvh rgba(0,0,0,0.2); }
+#rostererror { width: 100%; min-height: 2.5lvh; margin: 0 auto 2lvh; color: #c12020; font: 2.5lvh "Fredoka One"; text-align: center; }
 #deletelist {
   width: calc((100% - 3lvh - (2lvh * (var(--nopr2) - 1))) / var(--nopr2));
   height: 9lvh;
@@ -235,6 +306,73 @@
   transition: 0.6s transform, 0.6s box-shadow, 0.6s color, 0.6s background-color;
   white-space: nowrap;
 }
+#deletelist, #tvi, #shuffleteams {
+  box-sizing: border-box;
+  width: calc((100% - 4lvh) / 3);
+  height: 9lvh;
+  margin-right: 2lvh;
+  font-size: min(4.5lvh, 3.2vw);
+  white-space: normal;
+}
+#shuffleteams {
+  border: none;
+  border-radius: 3lvh;
+  margin-top: 2lvh;
+  color: white;
+  background-color: #3a3a3a;
+  font-family: "Fredoka One";
+  cursor: pointer;
+  margin-right: 0;
+  transition: 0.6s transform, 0.6s box-shadow, 0.6s color, 0.6s background-color;
+}
+#shuffleteams:hover {
+  transform: translateY(-1lvh);
+  box-shadow: 0 1lvh 0 rgba(0,0,0,0.25);
+  background-color: white;
+  color: #3a3a3a;
+}
+#allindividz { display: none; }
+#allindividz.active { display: block; }
+#allteamz.inactive { display: none; }
+#stuff.individual-mode #deletelist, #stuff.individual-mode #tvi { width: calc((100% - 2lvh) / 2); }
+#stuff.individual-mode #tvi { margin-right: 0; }
+#stuff.alliance-mode #deletelist { width: 100%; margin-right: 0; flex: 0 0 100%; }
+#stuff.alliance-mode #tvi, #stuff.alliance-mode #shuffleteams { display: none; }
+@media (max-width: 600px) {
+  :root { --nopr2: 1; --nopr: 1; }
+  #pptu { box-sizing: border-box; width: calc(100dvw - 4lvh); max-height: calc(100dvh - 4lvh); padding: 2lvh; overflow: hidden; font-size: 3.5lvh; }
+  #groups2 { max-height: 62dvh; }
+  #stuff { max-height: 66dvh; }
+  #editablename { font-size: 4lvh; max-width: calc(100% - 8lvh); }
+  .list, .createlist { box-sizing: border-box; width: calc(100% - 3lvh); margin-left: 1lvh; margin-right: 1lvh; }
+  .team { padding: 1.5lvh; }
+  .teamname { width: calc(100% - 9lvh); font-size: 3.8lvh; padding: 1lvh; }
+  .teammember { font-size: 3lvh; padding: 1lvh; }
+  .addmember, #addquestion { width: min(100%, 24lvh); margin-left: auto; margin-right: auto; font-size: 3.5lvh; }
+  #deletelist, #tvi { width: calc((100% - 2lvh) / 2); min-height: 8lvh; height: auto; padding: 0.75lvh; }
+  #tvi { margin-right: 0; }
+  #shuffleteams { width: 100%; min-height: 7lvh; height: auto; margin-top: 1lvh; font-size: 3.5lvh; }
+  #shufflecard { box-sizing: border-box; width: calc(100vw - 8lvh); padding: 3lvh; }
+  #shuffleheading { font-size: 4lvh; }
+}
+#addindividual {
+  height: 6lvh; padding: 1lvh 2lvh; margin: 2lvh auto; display: block;
+  border: 0; border-radius: 3lvh; background: #00b200; color: white;
+  font: 3.5lvh "Fredoka One"; cursor: pointer;
+}
+#shufflemodal { position: fixed; inset: 0; z-index: 100010; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.72); }
+#shufflemodal.hidden { display: none; }
+#shufflecard { position: relative; width: min(72lvh, calc(100vw - 8lvh)); padding: 4lvh; border-radius: 3lvh; background: #ff8500; color: white; font-family: "Fredoka One"; box-shadow: 0 1.5lvh 4lvh rgba(0,0,0,0.35); }
+#shuffleheading { margin: 0 6lvh 2lvh 0; font-size: 5lvh; }
+#shufflecount { display: block; box-sizing: border-box; width: 100%; margin-top: 1lvh; padding: 1.25lvh; border: 0; border-radius: 1.5lvh; font: 4lvh "Fredoka One"; }
+#shuffleerror { min-height: 3lvh; margin: 1lvh 0; color: #fff4d6; font: 2.5lvh "Fredoka One"; }
+#closeshuffle { position: absolute; top: 1.5lvh; right: 1.5lvh; border: 0; background: transparent; color: white; font: 4lvh "Fredoka One"; cursor: pointer; }
+.shuffleactions { display: flex; justify-content: flex-end; gap: 1.5lvh; }
+.shuffleactions button { padding: 1lvh 2lvh; border: 0; border-radius: 1.5lvh; color: white; background: #3a3a3a; font: 3lvh "Fredoka One"; cursor: pointer; }
+.shuffleactions #confirmshuffle { background: #00b200; }
+.shuffleactions button:disabled { opacity: 0.5; cursor: default; }
+.individualrow { display: flex; align-items: center; gap: 1.5lvh; margin-top: 1lvh; }
+.individualrow .teammember { flex: 1; min-width: 0; width: auto; margin-left: 0; transform: none; }
 #tvi:hover {
   transform: translateY(-1lvh);
   box-shadow: 0 1lvh 0 rgba(0,0,0,0.25);
@@ -903,29 +1041,325 @@ body {
 }
 </style>
 <script>
-sessionStorage.setItem("lsa", "1");
 if (sessionStorage.getItem("lsa")) {
   current = sessionStorage.getItem("lsa");
 } else {
   window.location.href = "../sets/setnotfound.html"
 }
 
-localStorage.setItem("tc", "9");
-for (i = 1; i <= 9; i++) {
-  localStorage.setItem("t" + i + "n", "ay there mate" + i);
+let classCount = Number.parseInt(localStorage.getItem("tc"), 10);
+if (!Number.isInteger(classCount) || classCount < 0) {
+  classCount = 0;
+  for (let id = 1; id <= 10; id++) if (localStorage.getItem("t" + id + "n") !== null) classCount = id;
+}
+localStorage.setItem("tc", String(classCount));
+for (let i = 1; i <= classCount; i++) createnewgroup2(i);
+if (classCount >= 10) document.querySelector(".createlist").classList.add("hidden");
+
+function createNewClass() {
+  const currentCount = Number.parseInt(localStorage.getItem("tc") || "0", 10) || 0;
+  if (currentCount >= 10) return;
+  const id = currentCount + 1;
+  localStorage.setItem("tc", String(id));
+  localStorage.setItem("t" + id + "n", "New Class " + id);
+  createnewgroup2(id);
+  if (id >= 10) document.querySelector(".createlist").classList.add("hidden");
+  ctos(id);
+}
+function moveStorageValue(fromKey, toKey) {
+  const value = localStorage.getItem(fromKey);
+  if (value !== null) localStorage.setItem(toKey, value);
+  else localStorage.removeItem(toKey);
+  localStorage.removeItem(fromKey);
+}
+function deleteCurrentClass() {
+  if (editingList === null) return;
+  const className = document.getElementById("editablename").value || localStorage.getItem("t" + editingList + "n") || "this class";
+  if (!confirm(`Delete ${className}? This also deletes its saved rosters.`)) return;
+  const removedId = Number(editingList), oldCount = Number.parseInt(localStorage.getItem("tc") || "0", 10) || 0;
+  const keyFamilies = [
+    id => "t" + id + "n", id => "pt" + id, id => "pi" + id, id => "pm" + id,
+    id => "playTeams_" + id, id => "playIndividuals_" + id, id => "playRosterMode_" + id
+  ];
+  for (let id = removedId; id < oldCount; id++) keyFamilies.forEach(keyFor => moveStorageValue(keyFor(id + 1), keyFor(id)));
+  keyFamilies.forEach(keyFor => localStorage.removeItem(keyFor(oldCount)));
+  const newCount = Math.max(0, oldCount - 1);
+  localStorage.setItem("tc", String(newCount));
+  document.querySelectorAll("#groups2 .list").forEach(item => item.remove());
+  for (let id = 1; id <= newCount; id++) createnewgroup2(id);
+  document.querySelector(".createlist").classList.toggle("hidden", newCount >= 10);
+  editingList = null;
+  document.getElementById("slide2").classList.add("hidden");
+  document.getElementById("slide1").classList.remove("hidden");
+  document.getElementById("bigblack").classList.remove("hidden");
+  updateModalScrollFades();
 }
 
-if (parseInt(localStorage.getItem("tc")) > 0) {
-  if (parseInt(localStorage.getItem("tc")) == 10) {
-    document.getElementsByClassName("createlist")[0].classList.add("hidden");
-  }
-  for (i = 0; i < parseInt(localStorage.getItem("tc")); i++) {
-    createnewgroup2(i+1);
-  }
+let editingList = null;
+let activeRosterMode = "teams";
+let selectedPlayMode = "";
+function teamStorageKey() { return "pt" + editingList; }
+function individualStorageKey() { return "pi" + editingList; }
+function rosterModeStorageKey() { return "pm" + editingList; }
+function readIndividuals() {
+  const key = individualStorageKey(), legacyKey = "playIndividuals_" + editingList;
+  let raw = localStorage.getItem(key), fromLegacy = false;
+  if (raw === null) { raw = localStorage.getItem(legacyKey); fromLegacy = raw !== null; }
+  if (raw === null) return [];
+  try {
+    const individuals = JSON.parse(raw);
+    if (!Array.isArray(individuals)) return [];
+    if (fromLegacy) { localStorage.setItem(key, JSON.stringify(individuals)); localStorage.removeItem(legacyKey); }
+    return individuals;
+  } catch (error) { return []; }
 }
-
+function readRosterMode() {
+  const key = rosterModeStorageKey(), legacyKey = "playRosterMode_" + editingList;
+  let mode = localStorage.getItem(key);
+  if (mode === "i") return "individual";
+  if (mode === "t") return "teams";
+  if (mode === null) {
+    const legacyMode = localStorage.getItem(legacyKey);
+    if (legacyMode === "individual" || legacyMode === "teams") {
+      localStorage.setItem(key, legacyMode === "individual" ? "i" : "t");
+      localStorage.removeItem(legacyKey);
+      return legacyMode;
+    }
+  }
+  return "teams";
+}
+function readTeams() {
+  const key = teamStorageKey(), legacyKey = "playTeams_" + editingList;
+  let raw = localStorage.getItem(key), fromLegacy = false;
+  if (raw === null) { raw = localStorage.getItem(legacyKey); fromLegacy = raw !== null; }
+  if (raw === null) return [];
+  try {
+    const stored = JSON.parse(raw);
+    if (!Array.isArray(stored)) return [];
+    const teams = stored.map(team => Array.isArray(team)
+      ? {name: String(team[0] ?? ""), members: Array.isArray(team[1]) ? team[1].map(String) : []}
+      : {name: String(team?.name ?? ""), members: Array.isArray(team?.members) ? team.members.map(String) : []});
+    if (fromLegacy) {
+      localStorage.setItem(key, JSON.stringify(teams.map(team => [team.name, team.members])));
+      localStorage.removeItem(legacyKey);
+    }
+    return teams;
+  } catch (error) { return []; }
+}
+function saveTeams() {
+  if (editingList === null) return;
+  const data = Array.from(document.querySelectorAll("#allteamz .team"), team => ({
+    name: team.querySelector(".teamname").value,
+    members: Array.from(team.querySelectorAll(".teammember"), input => input.value)
+  }));
+  localStorage.setItem(teamStorageKey(), JSON.stringify(data.map(team => [team.name, team.members])));
+  document.getElementById("addquestion").classList.toggle("hidden", data.length >= 10);
+  const individuals = data.flatMap(team => team.members.map(name => name.trim()).filter(Boolean));
+  localStorage.setItem(individualStorageKey(), JSON.stringify(individuals));
+  renderIndividualRoster(individuals);
+  const name = document.getElementById("editablename").value.trim();
+  if (name) {
+    localStorage.setItem("t" + editingList + "n", name);
+    const label = document.querySelector(`#groups2 .list[data-list="${editingList}"] span`);
+    if (label) label.textContent = name;
+  }
+  updatePlayButton();
+  requestAnimationFrame(updateModalScrollFades);
+}
+function saveIndividuals() {
+  if (editingList === null) return;
+  const individuals = Array.from(document.querySelectorAll("#individualmembers .teammember"), input => input.value);
+  localStorage.setItem(individualStorageKey(), JSON.stringify(individuals));
+  const teams = individuals.filter(name => name.trim()).map((name, index) => ({name: "Team " + (index + 1), members: [name]}));
+  localStorage.setItem(teamStorageKey(), JSON.stringify(teams.map(team => [team.name, team.members])));
+  renderTeamRoster(teams);
+  updatePlayButton();
+  requestAnimationFrame(updateModalScrollFades);
+}
+function launchPlayMode() {
+  if (!document.getElementById("teamsavebtn").classList.contains("ready") || !selectedPlayMode || editingList === null) return;
+  if (activeRosterMode === "individual") saveIndividuals(); else saveTeams();
+  const teams = readTeams().map((team, index) => ({
+    name: team.name.trim() || "Team " + (index + 1),
+    members: team.members.map(name => String(name).trim()).filter(Boolean)
+  }));
+  const individuals = readIndividuals().map(name => String(name).trim()).filter(Boolean);
+  const roster = {mode: activeRosterMode, teams, individuals, playMode: selectedPlayMode};
+  sessionStorage.setItem("pr", JSON.stringify(roster));
+  redirecttoads("../play/playmodes/" + selectedPlayMode);
+}
+function updatePlayButton() {
+  const teams = Array.from(document.querySelectorAll("#allteamz .team"), team => ({
+    name: team.querySelector(".teamname").value.trim(),
+    members: Array.from(team.querySelectorAll(".teammember"), input => input.value.trim()).filter(Boolean)
+  }));
+  const individuals = Array.from(document.querySelectorAll("#individualmembers .teammember"), input => input.value.trim()).filter(Boolean);
+  const names = activeRosterMode === "individual" ? individuals : teams.flatMap(team => team.members);
+  const uniqueNames = new Set(names.map(name => name.toLowerCase()));
+  const teamNames = teams.map((team, index) => team.name || "Team " + (index + 1));
+  const uniqueTeamNames = new Set(teamNames.map(name => name.toLowerCase()));
+  const minimumPlayers = selectedPlayMode === "alliances" ? 7 : 2;
+  const enoughPlayers = names.length >= minimumPlayers;
+  const enoughTeams = activeRosterMode === "individual" || teams.filter(team => team.members.length).length >= 2;
+  const withinTeamLimit = activeRosterMode === "individual" || teams.length <= 10;
+  const namesAreUnique = uniqueNames.size === names.length;
+  const teamNamesAreUnique = activeRosterMode === "individual" || uniqueTeamNames.size === teamNames.length;
+  const ready = enoughPlayers && enoughTeams && withinTeamLimit && namesAreUnique && teamNamesAreUnique;
+  const button = document.getElementById("teamsavebtn");
+  button.classList.toggle("ready", ready);
+  button.setAttribute("aria-disabled", String(!ready));
+  button.tabIndex = ready ? 0 : -1;
+  const error = document.getElementById("rostererror");
+  error.textContent = !enoughPlayers
+    ? (selectedPlayMode === "alliances" ? "Alliances needs at least seven different people." : "Add at least two named people to play.")
+    : !enoughTeams ? "Add at least two teams, each with a member."
+    : !withinTeamLimit ? "This game supports up to 10 teams."
+    : !namesAreUnique ? "Every player needs a unique name across the roster."
+    : !teamNamesAreUnique ? "Team names must be unique."
+    : "";
+}
+function renderIndividualRoster(names) {
+  const list = document.getElementById("individualmembers");
+  if (!list) return;
+  list.replaceChildren();
+  names.forEach(createIndividualRow);
+}
+function appendTeamMember(team, value = "", focus = false) {
+  const row = document.createElement("div"); row.className = "memberrow";
+  const input = document.createElement("input"); input.className = "teammember"; input.placeholder = "Team Member...";
+  input.value = String(value).replace(/[^A-Za-z0-9 /.-]/g, "");
+  input.addEventListener("input", () => sanitizeTeamText(input));
+  const remove = document.createElement("button"); remove.type = "button"; remove.className = "deletemember"; remove.textContent = "×"; remove.setAttribute("aria-label", "Delete member");
+  remove.addEventListener("click", () => { row.remove(); saveTeams(); });
+  row.append(input, remove); team.querySelector(".members").appendChild(row);
+  if (focus) input.focus();
+}
+function renderTeamRoster(data) {
+  const container = document.getElementById("allteamz"), template = document.getElementById("teamtemplate");
+  if (!container || !template) return;
+  container.querySelectorAll(".team:not(#teamtemplate)").forEach(team => team.remove());
+  const teams = data.length ? data : [{name: "", members: [""]}];
+  document.getElementById("addquestion").classList.toggle("hidden", teams.length >= 10);
+  teams.forEach((entry, index) => {
+    const team = index === 0 ? template : template.cloneNode(true);
+    if (index > 0) { team.removeAttribute("id"); container.insertBefore(team, document.getElementById("addquestion")); }
+    const nameInput = team.querySelector(".teamname");
+    nameInput.value = String(entry.name || "").replace(/[^A-Za-z0-9 /.-]/g, "");
+    nameInput.oninput = () => sanitizeTeamText(nameInput);
+    team.querySelector(".members").replaceChildren();
+    (entry.members || []).forEach(member => appendTeamMember(team, member));
+  });
+}
+function createIndividualRow(value = "") {
+  const row = document.createElement("div"); row.className = "individualrow";
+  const input = document.createElement("input"); input.className = "teammember"; input.placeholder = "Member Name...";
+  input.value = String(value).replace(/[^A-Za-z0-9 /.-]/g, "");
+  input.addEventListener("input", () => sanitizeTeamText(input, saveIndividuals));
+  const remove = document.createElement("button"); remove.type = "button"; remove.className = "deletemember"; remove.textContent = "×"; remove.setAttribute("aria-label", "Delete individual");
+  remove.addEventListener("click", () => { row.remove(); saveIndividuals(); });
+  row.append(input, remove); document.getElementById("individualmembers").appendChild(row);
+}
+function addIndividual() { createIndividualRow(); document.querySelector("#individualmembers .individualrow:last-child input").focus(); saveIndividuals(); }
+function toggleRosterMode() {
+  if (selectedPlayMode === "alliances") return;
+  if (activeRosterMode === "teams") { saveTeams(); activeRosterMode = "individual"; }
+  else { saveIndividuals(); activeRosterMode = "teams"; }
+  localStorage.setItem(rosterModeStorageKey(), activeRosterMode === "individual" ? "i" : "t");
+  applyRosterMode();
+}
+function applyRosterMode() {
+  const allianceMode = selectedPlayMode === "alliances";
+  if (allianceMode) activeRosterMode = "individual";
+  const individuals = activeRosterMode === "individual";
+  const stuff = document.getElementById("stuff");
+  document.getElementById("allteamz").classList.toggle("inactive", individuals);
+  document.getElementById("allindividz").classList.toggle("active", individuals);
+  stuff.classList.toggle("individual-mode", individuals);
+  stuff.classList.toggle("alliance-mode", allianceMode);
+  document.getElementById("shuffleteams").classList.toggle("hidden", individuals || allianceMode);
+  const modeButton = document.getElementById("tvi");
+  modeButton.classList.toggle("hidden", allianceMode);
+  modeButton.textContent = individuals ? "Teams" : "Individual";
+  modeButton.setAttribute("aria-label", `Switch to ${individuals ? "teams" : "individuals"}.`);
+  updatePlayButton(); updateModalScrollFades();
+}
+function sanitizeTeamText(input, saveFunction = saveTeams) {
+  const start = input.selectionStart;
+  const cleaned = input.value.replace(/[^A-Za-z0-9 /.-]/g, "");
+  if (cleaned !== input.value) {
+    input.value = cleaned;
+    const position = Math.min(start, cleaned.length);
+    input.setSelectionRange(position, position);
+  }
+  saveFunction();
+}
+function addmember(button) {
+  appendTeamMember(button.closest(".team"), "", true);
+  saveTeams();
+}
+function deleteteam(button) {
+  const team = button.closest(".team"), teams = document.querySelectorAll("#allteamz .team");
+  if (teams.length <= 1) return;
+  if (team.id === "teamtemplate") { team.removeAttribute("id"); teams[1].id = "teamtemplate"; }
+  team.remove(); saveTeams();
+}
 function createteam() {
-  
+  const container = document.getElementById("allteamz"), template = document.getElementById("teamtemplate");
+  if (container.querySelectorAll(".team").length >= 10) return;
+  const team = template.cloneNode(true); team.removeAttribute("id");
+  team.querySelector(".teamname").value = ""; team.querySelector(".members").replaceChildren();
+  team.querySelector(".teamname").addEventListener("input", () => sanitizeTeamText(team.querySelector(".teamname")));
+  container.insertBefore(team, document.getElementById("addquestion"));
+  document.getElementById("addquestion").classList.toggle("hidden", container.querySelectorAll(".team").length >= 10);
+  team.querySelector(".teamname").focus(); saveTeams();
+  return team;
+}
+
+function openShuffleDialog() {
+  const members = Array.from(document.querySelectorAll("#allteamz .teammember"), input => input.value.trim()).filter(Boolean);
+  const maxTeams = Math.min(10, members.length);
+  const countInput = document.getElementById("shufflecount");
+  const error = document.getElementById("shuffleerror");
+  countInput.max = String(maxTeams);
+  countInput.value = String(Math.max(2, Math.min(Number(countInput.value) || 2, maxTeams || 2)));
+  countInput.disabled = members.length < 2;
+  document.getElementById("confirmshuffle").disabled = members.length < 2;
+  error.textContent = members.length < 2 ? "Add at least two named members before shuffling." : `Choose 2 to ${maxTeams} teams.`;
+  document.getElementById("shufflemodal").classList.remove("hidden");
+  if (members.length >= 2) { countInput.focus(); countInput.select(); }
+}
+function closeShuffleDialog() { document.getElementById("shufflemodal").classList.add("hidden"); }
+function confirmShuffleTeams() {
+  const members = Array.from(document.querySelectorAll("#allteamz .teammember"), input => input.value.trim()).filter(Boolean);
+  const count = Number(document.getElementById("shufflecount").value);
+  const maxTeams = Math.min(10, members.length);
+  const error = document.getElementById("shuffleerror");
+  if (members.length < 2 || !Number.isInteger(count) || count < 2 || count > maxTeams) {
+    error.textContent = members.length < 2 ? "Add at least two named members before shuffling." : `Enter a whole number from 2 to ${maxTeams}.`;
+    return;
+  }
+  for (let i = members.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [members[i], members[j]] = [members[j], members[i]];
+  }
+  const groups = Array.from({length: count}, (_, i) => ({name: `Team ${i + 1}`, members: []}));
+  members.forEach((member, index) => groups[index % count].members.push(member));
+  const container = document.getElementById("allteamz"), template = document.getElementById("teamtemplate");
+  container.querySelectorAll(".team:not(#teamtemplate)").forEach(team => team.remove());
+  template.querySelector(".members").replaceChildren();
+  template.querySelector(".teamname").value = groups[0].name;
+  groups[0].members.forEach(member => {
+    const inputButton = template.querySelector(".addmember"); addmember(inputButton);
+    template.querySelector(".members .memberrow:last-child .teammember").value = member;
+  });
+  for (const group of groups.slice(1)) {
+    const team = createteam(); team.querySelector(".teamname").value = group.name;
+    group.members.forEach(member => {
+      addmember(team.querySelector(".addmember"));
+      team.querySelector(".members .memberrow:last-child .teammember").value = member;
+    });
+  }
+  saveTeams(); updateModalScrollFades(); closeShuffleDialog();
 }
 
 function createnewgroup2(onetu) {
@@ -933,21 +1367,51 @@ function createnewgroup2(onetu) {
   nDiv.classList.add("list");
   document.getElementById("groups2").insertBefore(nDiv, document.getElementsByClassName("createlist")[0]);
   nSpan = document.createElement("span");
-  nSpan.innerHTML = localStorage.getItem("t" + onetu + "n");
+  nSpan.textContent = localStorage.getItem("t" + onetu + "n") || "New Class " + onetu;
   nDiv.appendChild(nSpan);
   nDiv.setAttribute("onclick", `ctos(${onetu})`);
+  nDiv.dataset.list = onetu;
 }
 
 function ctos(whereto) {
+  editingList = whereto;
   document.getElementById("slide1").classList.add("hidden");
   document.getElementById("slide2").classList.remove("hidden");
-  document.getElementById("slide2").children[0].value = localStorage.getItem("t" + whereto + "n");
+  document.getElementById("editablename").value = localStorage.getItem("t" + whereto + "n") || "";
+  activeRosterMode = selectedPlayMode === "alliances" ? "individual" : readRosterMode();
+  const teams = readTeams();
+  let savedIndividuals = readIndividuals();
+  if (activeRosterMode === "individual" && !savedIndividuals.some(name => String(name).trim()) && teams.length) {
+    savedIndividuals = teams.flatMap(team => team.members).filter(name => String(name).trim());
+  }
+  renderIndividualRoster(savedIndividuals);
+  renderTeamRoster(teams);
+  if (activeRosterMode === "individual") saveIndividuals();
+  else saveTeams();
+  document.getElementById("editablename").oninput = saveTeams;
+  applyRosterMode();
+  updateModalScrollFades();
 }
 
 function goback() {
   document.getElementById("slide1").classList.remove("hidden");
   document.getElementById("slide2").classList.add("hidden");
 }
+function updateModalScrollFades() {
+  [[document.getElementById("groups2"), document.getElementById("classlistwrap")],
+   [document.getElementById("stuff"), document.getElementById("teameditwrap")]].forEach(([scroller, wrapper]) => {
+    if (!scroller || !wrapper) return;
+    wrapper.querySelector(".modal-scroll-top").classList.toggle("hidden", scroller.scrollTop <= 0);
+    wrapper.querySelector(".modal-scroll-bottom").classList.toggle("hidden", scroller.scrollHeight <= scroller.clientHeight + 1 || scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1);
+  });
+}
+document.getElementById("groups2").addEventListener("scroll", updateModalScrollFades);
+document.getElementById("stuff").addEventListener("scroll", updateModalScrollFades);
+document.getElementById("editablename").addEventListener("input", saveTeams);
+document.getElementById("shufflecount").addEventListener("keydown", event => {
+  if (event.key === "Enter") { event.preventDefault(); confirmShuffleTeams(); }
+  if (event.key === "Escape") closeShuffleDialog();
+});
 
 document.getElementById("nameofset").innerHTML = localStorage.getItem(current + "n");
 document.getElementById("fadedbg").style.backgroundImage = `url("${localStorage.getItem(current + "p")}")`;
@@ -1126,10 +1590,6 @@ if (rstudymodes.length <= 2) {
   }
 }
 
-function redirect(url, lsat) {
-  sessionStorage.setItem("lsa", lsat);
-  window.location.href = url;
-}
 function redirecttoads(whichpage) {
   sessionStorage.setItem("stu", current);
   sessionStorage.setItem("wpr", whichpage);
@@ -1178,8 +1638,12 @@ function resettogs() {
   if (tog3 == 1) { toggle(3) }
 }
 
-function maketeams() {
-
+function maketeams(gameMode) {
+  selectedPlayMode = gameMode || "classic";
+  document.getElementById("bigblack").classList.remove("hidden");
+  document.getElementById("slide1").classList.remove("hidden");
+  document.getElementById("slide2").classList.add("hidden");
+  requestAnimationFrame(updateModalScrollFades);
 }
 
 function showpopup(nameofgame) {
@@ -1321,7 +1785,7 @@ function creategroup(n2c) {
   nDiv2.style.backgroundImage = `url('../media/images/${n2c}/` + n2c.concat("logo.png") + "')";
   nbgimg.style.backgroundImage = `url('../media/images/${n2c}/${n2c}background.gif')`;
   }
-  nDiv.setAttribute("onclick", "maketeams()");
+  nDiv.setAttribute("onclick", `maketeams('${n2c}')`);
   nDiv.appendChild(nDiv2);
 }
 if (localStorage.getItem("darkmode") == "1") {
